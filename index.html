@@ -281,7 +281,6 @@
     transition: border-color 0.2s; width: 100%;
   }
   .item-row input:focus { border-color: var(--blue); background: #fff; }
-  .item-date-tag { font-size: 11px; color: var(--mid); margin: -4px 0 8px 4px; }
 
   .del-btn {
     width: 36px; height: 36px; border: none; background: #fee2e2; color: var(--red);
@@ -622,34 +621,6 @@ function esc(s) {
 
 function fmtBaht(n) {
   return '฿' + (Number(n) || 0).toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
-}
-
-function todayISO() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-const TH_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-function fmtShortDate(iso) {
-  if (!iso) return '';
-  const parts = String(iso).split('-');
-  if (parts.length !== 3) return iso;
-  const m = parseInt(parts[1], 10) - 1;
-  const day = parseInt(parts[2], 10);
-  return (m >= 0 && m < 12) ? `${day} ${TH_MONTHS[m]}` : iso;
-}
-
-function fmtNowThai() {
-  const d = new Date();
-  const day = d.getDate();
-  const mon = TH_MONTHS[d.getMonth()];
-  const yr = d.getFullYear() + 543;
-  const hh = String(d.getHours()).padStart(2, '0');
-  const mm = String(d.getMinutes()).padStart(2, '0');
-  return `${day} ${mon} ${yr} · ${hh}:${mm} น.`;
 }
 
 function formatAccountDisplay(acct) {
@@ -1180,8 +1151,7 @@ function buildBillText(opts) {
   if (opts.items && opts.items.length > 0) {
     lines.push('──────────');
     opts.items.forEach(it => {
-      const dt = it.date ? ` (${fmtShortDate(it.date)})` : '';
-      lines.push(`• ${it.name || '-'}${dt}: ${fmtBaht(it.price)}`);
+      lines.push(`• ${it.name || '-'}: ${fmtBaht(it.price)}`);
     });
     if (opts.payments && opts.payments.length > 0) {
       const paidSum = opts.payments.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
@@ -1255,11 +1225,9 @@ async function openSlipModalForOptions(opts) {
   const hasSplit = hasAmt && opts.splitCount > 1 && opts.rawTotal;
   const hasNote = Boolean(opts.note && opts.note.trim());
   const hasDebtor = Boolean(opts.debtorName && opts.debtorName.trim());
-  const nowStr = fmtNowThai();
 
   // คำนวณความสูงรวมของสลิป
   let H = hdrH + 16;
-  H += 18; // timestamp
   if (opts.name) H += 28;
   H += 22; // account
   if (hasDebtor) H += 34; // debtor badge
@@ -1298,11 +1266,6 @@ async function openSlipModalForOptions(opts) {
 
   let y = hdrH + 16;
   ctx.textBaseline = 'alphabetic';
-
-  // Timestamp
-  ctx.fillStyle = '#94a3b8';
-  drawCenter(nowStr, '12px', W / 2, y + 10);
-  y += 18;
 
   // Recipient name
   if (opts.name) {
@@ -1377,7 +1340,7 @@ async function openSlipModalForOptions(opts) {
     rows.forEach(item => {
       const priceStr = fmtBaht(item.price);
       const priceW = mw(priceStr, '14px');
-      const label = item.date ? `${item.name || '-'} (${fmtShortDate(item.date)})` : (item.name || '-');
+      const label = item.name || '-';
       ctx.font = '14px ' + FONT;
       ctx.fillStyle = '#1e293b';
       ctx.fillText(priceStr, (W - pad) - priceW, y);
@@ -1578,7 +1541,7 @@ function renderDebtHistory() {
     row.innerHTML =
       '<div style="min-width:0;flex:1">' +
         '<div style="font-weight:700;font-size:14px;color:#334155">' + esc(h.name) + '</div>' +
-        '<div style="font-size:12px;color:#64748b">ชำระครบ ' + esc(fmtShortDate(h.paidDate)) + ' · ' + (h.items ? h.items.length : 0) + ' รายการ</div>' +
+        '<div style="font-size:12px;color:#64748b">ชำระครบแล้ว · ' + (h.items ? h.items.length : 0) + ' รายการ</div>' +
       '</div>' +
       '<div style="font-weight:700;font-size:14px;color:#16a34a;white-space:nowrap">' + fmtBaht(h.total) + '</div>' +
       '<button type="button" onclick="deleteHistoryItem(' + idx + ')" aria-label="ลบประวัติ" style="border:none;background:transparent;color:#94a3b8;font-size:18px;cursor:pointer;padding:0 4px">×</button>';
@@ -1611,13 +1574,11 @@ function addDebtor() {
   }, { placeholder: 'เช่น สมชาย ใจดี' });
 }
 
-function dAddItem(focusIt, nameVal, priceVal, dateVal) {
+function dAddItem(focusIt, nameVal, priceVal) {
   const list = document.getElementById('dItemsList');
   const id = ++dItemCount;
-  const dt = dateVal || todayISO();
   const wrap = document.createElement('div');
   wrap.id = 'ditem-' + id;
-  wrap.dataset.date = dt;
   wrap.innerHTML =
     '<div class="item-row">' +
       '<input type="text" placeholder="ชื่อรายการ" value="' + esc(nameVal || '') + '" oninput="dCalcTotal()">' +
@@ -1625,8 +1586,7 @@ function dAddItem(focusIt, nameVal, priceVal, dateVal) {
       '<button type="button" class="del-btn" onclick="dRemoveItem(' + id + ')" aria-label="ลบรายการ">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
       '</button>' +
-    '</div>' +
-    '<div class="item-date-tag">วันที่จด: ' + esc(fmtShortDate(dt)) + '</div>';
+    '</div>';
   list.appendChild(wrap);
   if (focusIt) wrap.querySelector('input').focus();
 }
@@ -1644,9 +1604,8 @@ function dGetItems() {
     const inp = wrap.querySelectorAll('input');
     const name = inp[0].value.trim();
     const price = parseFloat(inp[1].value);
-    const date = wrap.dataset.date || todayISO();
     if (name || (!isNaN(price) && price > 0)) {
-      items.push({ name: name, price: isNaN(price) ? 0 : price, date });
+      items.push({ name: name, price: isNaN(price) ? 0 : price });
     }
   });
   return items;
@@ -1660,7 +1619,7 @@ function renderActiveDebtorPayments(d) {
   let html = '<div style="font-weight:700;color:#15803d;margin-bottom:4px;font-size:12px">ประวัติรับชำระบางส่วน</div>';
   pays.forEach((p, idx) => {
     html += `<div class="debt-pay-row">
-      <span>ชำระเมื่อ ${esc(fmtShortDate(p.date))}</span>
+      <span>ชำระบางส่วนครั้งที่ ${idx + 1}</span>
       <span style="display:flex;align-items:center;gap:6px;font-weight:700">-${fmtBaht(p.amount)}
         <button type="button" class="debt-pay-del" onclick="removePartialPayment(${idx})" aria-label="ลบยอดชำระ">×</button>
       </span>
@@ -1692,8 +1651,8 @@ function openDebtor(id) {
   document.getElementById('dItemsList').innerHTML = '';
   dItemCount = 0;
   const wasEmpty = !(d.items && d.items.length);
-  (wasEmpty ? [{ name:'', price:'', date: todayISO() }] : d.items).forEach(it =>
-    dAddItem(false, it.name, it.price, it.date)
+  (wasEmpty ? [{ name:'', price:'' }] : d.items).forEach(it =>
+    dAddItem(false, it.name, it.price)
   );
   renderActiveDebtorPayments(d);
   dCalcTotal();
@@ -1747,7 +1706,7 @@ function recordPartialPayment() {
     const amt = parseFloat(val);
     if (isNaN(amt) || amt <= 0) { showToast('กรุณากรอกจำนวนเงินให้ถูกต้อง', '#ef4444'); return; }
     d.payments = d.payments || [];
-    d.payments.push({ amount: amt, date: todayISO() });
+    d.payments.push({ amount: amt });
     d.updatedAt = Date.now();
     saveDebtors(list);
     renderActiveDebtorPayments(d);
@@ -1781,7 +1740,6 @@ function markDebtorPaid() {
       items: d.items || [],
       payments: d.payments || [],
       total,
-      paidDate: todayISO(),
       paidAt: Date.now()
     });
     saveDebtHistory(hist.slice(0, 100));
@@ -1880,7 +1838,7 @@ function exportFullBackup() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'promptpay-backup-' + todayISO() + '.json';
+  a.download = 'promptpay-backup.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
   showToast('✓ สำรองข้อมูลทั้งแอปแล้ว');

@@ -1,4 +1,4 @@
-const CACHE = 'promptpay-v30';
+const CACHE = 'promptpay-v31';
 const ASSETS = [
   './',
   './index.html',
