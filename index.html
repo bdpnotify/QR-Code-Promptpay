@@ -6,26 +6,25 @@
 <meta name="format-detection" content="telephone=no">
 <title>QR พร้อมเพย์</title>
 
-<link rel="manifest" href="/QR-Code-Promptpay/manifest.json">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#1a2744">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="พร้อมเพย์">
-<link rel="apple-touch-icon" href="/QR-Code-Promptpay/icon-192.png">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="./qrcode.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
-    touch-action: manipulation;            /* ปิด double-tap zoom */
-    -webkit-text-size-adjust: 100%;        /* กันการปรับขนาดตัวอักษรอัตโนมัติ */
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior: none;             /* กัน pull-to-refresh / เด้งขอบ */
+    overscroll-behavior: none;
   }
-  /* ปล่อยให้เลือก/คัดลอกได้เฉพาะช่องกรอก ส่วน UI อื่นไม่ให้ลากเลือก (ฟีลแอป) */
   body { -webkit-user-select: none; user-select: none; }
   input, textarea { -webkit-user-select: text; user-select: text; }
 
@@ -39,16 +38,17 @@
     --mid:    #64748b;
     --text:   #1e293b;
     --red:    #ef4444;
+    --green:  #16a34a;
   }
 
   body {
-    font-family: 'Sarabun', sans-serif;
+    font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
     background: var(--navy);
     min-height: 100vh;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 24px 16px calc(90px + env(safe-area-inset-bottom));
+    padding: calc(20px + env(safe-area-inset-top)) 16px calc(94px + env(safe-area-inset-bottom));
   }
 
   /* แถบแท็บล่างจอ */
@@ -64,7 +64,7 @@
   .tabbtn {
     flex: 1; height: 54px; border: none; border-radius: 14px; cursor: pointer;
     background: transparent; color: rgba(255,255,255,0.55);
-    font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 700;
+    font-family: inherit; font-size: 12px; font-weight: 700;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     transition: all .15s;
   }
@@ -89,487 +89,268 @@
 
   .header {
     background: linear-gradient(135deg, #1a3a8f 0%, #2563eb 100%);
-    padding: 28px 28px 24px;
+    padding: 24px 24px 20px;
     display: flex;
     align-items: center;
     gap: 14px;
   }
 
   .logo-wrap {
-    width: 48px; height: 48px;
+    width: 46px; height: 46px;
     background: var(--white);
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-
   .logo-wrap svg { width: 32px; height: 32px; }
 
   .header-text h1 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--white);
-    letter-spacing: 0.01em;
+    font-size: 20px; font-weight: 700; color: var(--white); letter-spacing: 0.01em;
   }
-
   .header-text p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.7);
-    margin-top: 2px;
+    font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 2px;
   }
 
-  .body { padding: 28px; }
-
-  .field { margin-bottom: 20px; }
+  .body { padding: 24px; }
+  .field { margin-bottom: 18px; }
 
   label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--mid);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 8px;
+    display: block; font-size: 13px; font-weight: 600; color: var(--mid);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 7px;
   }
 
-  .input-wrap {
-    position: relative;
-  }
-
+  .input-wrap { position: relative; }
   .input-wrap .icon {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--mid);
-    pointer-events: none;
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--mid); pointer-events: none;
   }
 
   input[type="text"], input[type="number"] {
-    width: 100%;
-    height: 52px;
-    border: 2px solid #e2e8f0;
-    border-radius: 12px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 16px;
-    color: var(--text);
-    padding: 0 16px 0 44px;
-    outline: none;
+    width: 100%; height: 50px;
+    border: 2px solid #e2e8f0; border-radius: 12px;
+    font-family: inherit; font-size: 16px; color: var(--text);
+    padding: 0 14px 0 42px; outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
     background: var(--grey);
   }
-
+  input.no-icon { padding-left: 14px; }
   input:focus {
-    border-color: var(--blue);
-    background: var(--white);
+    border-color: var(--blue); background: var(--white);
     box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
   }
-
   input.error { border-color: var(--red); }
 
-  .hint { font-size: 12px; color: var(--mid); margin-top: 6px; }
-  .err-msg { font-size: 12px; color: var(--red); margin-top: 6px; display: none; }
+  .hint { font-size: 12px; color: var(--mid); margin-top: 5px; }
+  .err-msg { font-size: 12px; color: var(--red); margin-top: 5px; display: none; font-weight: 600; }
   .err-msg.show { display: block; }
 
   /* amount row */
-  .amount-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
-    align-items: center;
-  }
-
+  .amount-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
   .currency-badge {
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--navy);
-    color: var(--white);
-    font-weight: 700;
-    font-size: 14px;
-    border-radius: 12px;
-    padding: 0 14px;
-    letter-spacing: 0.04em;
-    flex-shrink: 0;
+    height: 50px; display: flex; align-items: center; justify-content: center;
+    background: var(--navy); color: var(--white); font-weight: 700; font-size: 14px;
+    border-radius: 12px; padding: 0 14px; letter-spacing: 0.04em; flex-shrink: 0;
   }
-
-  .amount-row input { padding-left: 16px; }
+  .amount-row input { padding-left: 14px; }
 
   /* quick amounts */
-  .quick-label {
-    font-size: 12px;
-    color: var(--mid);
-    margin-bottom: 8px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .quick-btns {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-
+  .quick-label { font-size: 12px; color: var(--mid); margin-bottom: 8px; font-weight: 600; letter-spacing: 0.04em; }
+  .quick-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .quick-btn {
-    background: var(--grey);
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 6px 14px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s;
+    background: var(--grey); border: 2px solid #e2e8f0; border-radius: 8px;
+    padding: 6px 13px; font-family: inherit; font-size: 14px; font-weight: 600;
+    color: var(--text); cursor: pointer; transition: all 0.15s;
   }
+  .quick-btn:hover { border-color: var(--blue); color: var(--blue); background: rgba(37,99,235,0.06); }
+  .quick-btn.active { border-color: var(--blue); background: var(--blue); color: var(--white); }
 
-  .quick-btn:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-    background: rgba(37,99,235,0.06);
+  /* split bill bar */
+  .split-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; background: var(--grey); border: 1.5px solid #e2e8f0;
+    border-radius: 12px; margin-bottom: 18px;
   }
-
-  .quick-btn.active {
-    border-color: var(--blue);
-    background: var(--blue);
-    color: var(--white);
+  .split-info { font-size: 13px; font-weight: 600; color: var(--text); }
+  .split-sub { font-size: 12px; color: var(--blue); font-weight: 700; margin-top: 2px; }
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: var(--navy); font-size: 18px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    line-height: 1;
   }
+  .step-btn:active { background: var(--grey); }
+  .step-val { min-width: 44px; text-align: center; font-size: 14px; font-weight: 700; color: var(--navy); }
 
   /* generate button */
   .gen-btn {
-    width: 100%;
-    height: 54px;
+    width: 100%; height: 52px;
     background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    border: none;
-    border-radius: 14px;
-    color: var(--white);
-    font-family: 'Sarabun', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    border: none; border-radius: 14px; color: var(--white);
+    font-family: inherit; font-size: 17px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     transition: transform 0.1s, box-shadow 0.2s;
-    box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.38);
   }
-
-  .gen-btn:hover { box-shadow: 0 6px 24px rgba(37,99,235,0.5); transform: translateY(-1px); }
+  .gen-btn:hover { box-shadow: 0 6px 24px rgba(37,99,235,0.48); transform: translateY(-1px); }
   .gen-btn:active { transform: translateY(0); }
 
   /* result */
-  #result {
-    display: none;
-    margin-top: 28px;
-    text-align: center;
-  }
-
+  #result { display: none; margin-top: 24px; text-align: center; }
   #result.show { display: block; }
-
-  .result-header {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--mid);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 16px;
-  }
-
+  .result-header { font-size: 13px; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
   .qr-frame {
-    display: inline-block;
-    padding: 16px;
-    background: var(--white);
-    border: 2px solid #e2e8f0;
-    border-radius: 16px;
-    margin-bottom: 16px;
+    display: inline-block; padding: 14px; background: var(--white);
+    border: 2px solid #e2e8f0; border-radius: 16px; margin-bottom: 14px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.06);
   }
-
   #qrcode canvas, #qrcode img { display: block; }
-
-  .amount-display {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-
+  .amount-display { font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
   .amount-display span { font-size: 16px; font-weight: 400; color: var(--mid); }
-
-  .to-display {
-    font-size: 14px;
-    color: var(--mid);
-    margin-bottom: 20px;
+  .split-badge {
+    display: inline-block; background: #eff6ff; color: var(--blue);
+    border: 1px solid #bfdbfe; border-radius: 20px; padding: 3px 12px;
+    font-size: 12px; font-weight: 700; margin-bottom: 8px;
   }
+  .note-display {
+    display: inline-block; background: #fefce8; color: #854d0e;
+    border: 1px solid #fde047; border-radius: 10px; padding: 5px 12px;
+    font-size: 13px; margin-bottom: 10px; max-width: 100%; word-break: break-word;
+  }
+  .to-display { font-size: 14px; color: var(--mid); margin-bottom: 18px; }
 
+  .result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .save-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 22px;
-    background: var(--navy);
-    color: var(--white);
-    border: none;
-    border-radius: 10px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 18px; background: var(--navy); color: var(--white);
+    border: none; border-radius: 11px; font-family: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.2s;
+    flex: 1; min-width: 140px;
   }
-
-  .save-btn:hover { opacity: 0.85; }
-
-  .divider {
-    height: 1px;
-    background: #e2e8f0;
-    margin: 24px 0;
+  .save-btn.secondary {
+    background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1;
   }
+  .save-btn:hover { opacity: 0.88; }
 
-
+  .divider { height: 1px; background: #e2e8f0; margin: 22px 0; }
 
   /* saved contacts */
-  .contacts-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-
+  .contacts-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .contact-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--grey);
-    border: 1.5px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 5px 10px 5px 12px;
-    font-size: 13px;
-    font-family: 'Sarabun', sans-serif;
-    color: var(--text);
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-    max-width: 200px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--grey); border: 1.5px solid #e2e8f0; border-radius: 20px;
+    padding: 5px 10px 5px 12px; font-size: 13px; color: var(--text);
+    cursor: pointer; transition: border-color 0.15s, background 0.15s; max-width: 210px;
   }
-
   .contact-chip:hover { border-color: var(--blue); background: rgba(37,99,235,0.06); }
   .contact-chip.active { border-color: var(--blue); background: rgba(37,99,235,0.1); color: var(--blue); }
-
-  .contact-chip .chip-name {
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100px;
-  }
-
-  .contact-chip .chip-num {
-    font-size: 11px;
-    color: var(--mid);
-    white-space: nowrap;
-  }
-
+  .contact-chip .chip-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+  .contact-chip .chip-num { font-size: 11px; color: var(--mid); white-space: nowrap; }
   .chip-del {
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: #cbd5e1;
-    border: none;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-    transition: background 0.15s;
+    width: 16px; height: 16px; border-radius: 50%; background: #cbd5e1; border: none;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0;
   }
-
   .chip-del:hover { background: var(--red); }
   .chip-del:hover svg { stroke: #fff; }
   .chip-del svg { width: 8px; height: 8px; stroke: #64748b; }
-
-  .save-contact-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 12px;
-    background: none;
-    border: 1.5px dashed #cbd5e1;
-    border-radius: 20px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 12px;
-    color: var(--mid);
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
-    white-space: nowrap;
-  }
-
-  .save-contact-btn:hover { border-color: var(--blue); color: var(--blue); }
-
-  .contacts-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--mid);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    width: 100%;
-    margin-bottom: 2px;
-  }
+  .contacts-label { font-size: 11px; font-weight: 600; color: var(--mid); letter-spacing: 0.05em; text-transform: uppercase; width: 100%; margin-bottom: 2px; }
 
   /* items section */
-  .items-toggle {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .items-toggle input[type="checkbox"] { display: none; }
-
+  .items-toggle { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; cursor: pointer; user-select: none; }
   .toggle-track {
-    width: 40px; height: 22px;
-    background: #e2e8f0;
-    border-radius: 11px;
-    position: relative;
-    transition: background 0.2s;
-    flex-shrink: 0;
+    width: 40px; height: 22px; background: #e2e8f0; border-radius: 11px;
+    position: relative; transition: background 0.2s; flex-shrink: 0;
   }
-
   .toggle-track::after {
-    content: '';
-    width: 16px; height: 16px;
-    background: #fff;
-    border-radius: 50%;
-    position: absolute;
-    top: 3px; left: 3px;
-    transition: transform 0.2s;
+    content: ''; width: 16px; height: 16px; background: #fff; border-radius: 50%;
+    position: absolute; top: 3px; left: 3px; transition: transform 0.2s;
     box-shadow: 0 1px 4px rgba(0,0,0,0.2);
   }
-
   .items-toggle.on .toggle-track { background: var(--blue); }
   .items-toggle.on .toggle-track::after { transform: translateX(18px); }
+  .toggle-label { font-size: 13px; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: 0.05em; }
 
-  .toggle-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--mid);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-
-  .items-section { display: none; margin-bottom: 20px; }
+  .items-section { display: none; margin-bottom: 18px; }
   .items-section.open { display: block; }
 
-  .item-row {
-    display: grid;
-    grid-template-columns: 1fr 110px 36px;
-    gap: 8px;
-    margin-bottom: 8px;
-    align-items: center;
-  }
-
+  .item-row { display: grid; grid-template-columns: 1fr 104px 36px; gap: 8px; margin-bottom: 8px; align-items: center; }
   .item-row input {
-    height: 44px;
-    border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 15px;
-    color: var(--text);
-    padding: 0 12px;
-    outline: none;
-    background: var(--grey);
-    transition: border-color 0.2s;
-    width: 100%;
+    height: 44px; border: 2px solid #e2e8f0; border-radius: 10px;
+    font-family: inherit; font-size: 15px; color: var(--text);
+    padding: 0 10px; outline: none; background: var(--grey);
+    transition: border-color 0.2s; width: 100%;
   }
-
-  .item-row input:focus {
-    border-color: var(--blue);
-    background: #fff;
-  }
-
-  .item-row input[type="number"] { padding-left: 12px; }
+  .item-row input:focus { border-color: var(--blue); background: #fff; }
+  .item-date-tag { font-size: 11px; color: var(--mid); margin: -4px 0 8px 4px; }
 
   .del-btn {
-    width: 36px; height: 36px;
-    border: none;
-    background: #fee2e2;
-    color: var(--red);
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.15s;
+    width: 36px; height: 36px; border: none; background: #fee2e2; color: var(--red);
+    border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .del-btn:hover { background: #fecaca; }
 
   .add-item-btn {
-    width: 100%;
-    height: 40px;
-    border: 2px dashed #cbd5e1;
-    background: none;
-    border-radius: 10px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 14px;
-    color: var(--mid);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    gap: 6px;
-    transition: border-color 0.2s, color 0.2s;
-    margin-top: 4px;
+    width: 100%; height: 40px; border: 2px dashed #cbd5e1; background: none; border-radius: 10px;
+    font-family: inherit; font-size: 14px; color: var(--mid); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px;
   }
   .add-item-btn:hover { border-color: var(--blue); color: var(--blue); }
 
   .items-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 14px;
-    background: var(--grey);
-    border-radius: 10px;
-    margin-top: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; background: var(--grey); border-radius: 10px; margin-top: 10px;
+    font-size: 15px; font-weight: 600; color: var(--text);
   }
+  .items-total .total-amt { color: var(--blue); font-size: 18px; font-weight: 700; }
 
-  .items-total .total-amt { color: var(--blue); font-size: 18px; }
-
-  /* result items list */
-  .result-items {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    margin-bottom: 12px;
-    text-align: left;
-  }
+  .result-items { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; text-align: left; }
   .result-items td { padding: 4px 6px; color: var(--text); }
   .result-items td:last-child { text-align: right; white-space: nowrap; }
-  .result-items tr.total-row td {
-    border-top: 1px solid #e2e8f0;
-    font-weight: 700;
-    padding-top: 8px;
-    color: var(--navy);
-  }
+  .result-items tr.total-row td { border-top: 1px solid #e2e8f0; font-weight: 700; padding-top: 8px; color: var(--navy); }
 
-  /* badge */
-  .pp-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--mid);
-    margin-top: 8px;
-  }
+  .pp-badge { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--mid); margin-top: 14px; }
+  .pp-badge::before, .pp-badge::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
 
-  .pp-badge::before, .pp-badge::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: #e2e8f0;
+  /* Debt summary & actions */
+  .debt-summary-box {
+    background: linear-gradient(135deg, #1a2744 0%, #1e3a8a 100%);
+    color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .debt-summary-label { font-size: 12px; color: rgba(255,255,255,0.75); }
+  .debt-summary-val { font-size: 22px; font-weight: 700; color: var(--gold); margin-top: 2px; }
+  .debt-summary-cnt { font-size: 12px; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+
+  .debt-pay-box {
+    margin-top: 12px; padding: 10px 12px; background: #f0fdf4;
+    border: 1px solid #bbf7d0; border-radius: 10px; font-size: 13px;
+  }
+  .debt-pay-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 4px 0; color: #166534;
+  }
+  .debt-pay-del {
+    border: none; background: transparent; color: #ef4444; cursor: pointer;
+    font-size: 15px; font-weight: 700; padding: 0 4px; line-height: 1;
+  }
+  .debt-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .debt-btn-sec {
+    height: 44px; border-radius: 11px; font-family: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .debt-btn-partial { background: #fff; border: 1.5px solid #2563eb; color: #2563eb; }
+  .debt-btn-paid { background: #16a34a; border: none; color: #fff; }
+
+  .history-section { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
+  .history-toggle {
+    width: 100%; background: none; border: none; display: flex; justify-content: space-between;
+    align-items: center; font-family: inherit; font-size: 13px; font-weight: 700;
+    color: var(--mid); cursor: pointer; padding: 4px 0;
+  }
+  .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .history-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
   }
 </style>
 </head>
@@ -586,174 +367,237 @@
     </div>
     <div class="header-text">
       <h1>QR พร้อมเพย์</h1>
-      <p>สร้าง QR สำหรับรับเงินทันที</p>
+      <p>สร้าง QR รับเงิน · หารบิล · สมุดหนี้</p>
     </div>
   </div>
 
   <div class="body">
+    <!-- ==================== TAB 1: QR ==================== -->
     <div id="tabQR">
-    <div class="field">
-      <label for="accountInput">เบอร์มือถือ / เลขบัตรประชาชน</label>
-      <div class="input-wrap">
-        <span class="icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
-          </svg>
-        </span>
-        <input type="text" id="accountInput" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0812345678 หรือ 1234567890123" maxlength="17">
-      </div>
-      <div class="hint" id="accountHint">กรอกเบอร์มือถือ 10 หลัก หรือเลขบัตร ปชช. 13 หลัก</div>
-      <div class="err-msg" id="accountErr">รูปแบบไม่ถูกต้อง กรุณาตรวจสอบ</div>
-    </div>
-
-    <div class="field">
-      <label for="nameInput">ชื่อผู้รับเงิน <span style="font-weight:400;color:var(--mid);text-transform:none;letter-spacing:0">(ไม่บังคับ)</span></label>
-      <div style="display:flex;gap:8px;align-items:center">
-        <div class="input-wrap" style="flex:1">
+      <div class="field">
+        <label for="accountInput">เบอร์มือถือ / บัตร ปชช. / e-Wallet</label>
+        <div class="input-wrap">
           <span class="icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
             </svg>
           </span>
-          <input type="text" id="nameInput" placeholder="เช่น สมชาย ใจดี" maxlength="60">
+          <input type="text" id="accountInput" inputmode="numeric" autocomplete="off" placeholder="0812345678 / 13 หลัก / 15 หลัก" maxlength="19">
         </div>
-        <button onclick="saveContact()" aria-label="บันทึกรายชื่อ" style="height:52px;padding:0 16px;background:var(--navy);border:none;border-radius:12px;color:#fff;font-family:Sarabun,Tahoma,sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          บันทึก
+        <div class="hint" id="accountHint">มือถือ 10 หลัก, บัตร ปชช. 13 หลัก หรือ e-Wallet 15 หลัก (จำอัตโนมัติ)</div>
+        <div class="err-msg" id="accountErr">รูปแบบไม่ถูกต้อง กรุณาตรวจสอบ</div>
+      </div>
+
+      <div class="field">
+        <label for="nameInput">ชื่อผู้รับเงิน <span style="font-weight:400;color:var(--mid);text-transform:none;letter-spacing:0">(ไม่บังคับ)</span></label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="input-wrap" style="flex:1">
+            <span class="icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <input type="text" id="nameInput" placeholder="เช่น สมชาย ใจดี" maxlength="60">
+          </div>
+          <button type="button" onclick="saveContact()" aria-label="บันทึกรายชื่อ" style="height:50px;padding:0 15px;background:var(--navy);border:none;border-radius:12px;color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            บันทึก
+          </button>
+        </div>
+        <div class="hint">กรอกแล้วกด "บันทึก" เพื่อเก็บสลับใช้หลายคนได้</div>
+      </div>
+
+      <div id="contactsSection" style="margin-bottom:18px;display:none">
+        <div class="contacts-label">รายชื่อที่บันทึกไว้</div>
+        <div class="contacts-bar" id="contactsBar"></div>
+      </div>
+
+      <div class="field" id="amountField">
+        <label for="amountInput">จำนวนเงิน</label>
+        <div class="amount-row">
+          <div class="input-wrap">
+            <input type="number" id="amountInput" class="no-icon" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
+          </div>
+          <div class="currency-badge">THB ฿</div>
+        </div>
+        <div class="hint">ไม่ระบุจำนวนเงิน = ให้ผู้จ่ายกรอกเอง</div>
+      </div>
+
+      <div id="quickSection">
+        <div class="quick-label">จำนวนที่ใช้บ่อย</div>
+        <div class="quick-btns">
+          <button type="button" class="quick-btn" onclick="setAmount(20)">฿20</button>
+          <button type="button" class="quick-btn" onclick="setAmount(50)">฿50</button>
+          <button type="button" class="quick-btn" onclick="setAmount(100)">฿100</button>
+          <button type="button" class="quick-btn" onclick="setAmount(200)">฿200</button>
+          <button type="button" class="quick-btn" onclick="setAmount(500)">฿500</button>
+          <button type="button" class="quick-btn" onclick="setAmount(1000)">฿1,000</button>
+        </div>
+      </div>
+
+      <label class="items-toggle" id="itemsToggle" onclick="toggleItems()">
+        <div class="toggle-track"></div>
+        <span class="toggle-label">เพิ่มรายการสินค้า <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mid)">(ไม่บังคับ)</span></span>
+      </label>
+
+      <div class="items-section" id="itemsSection">
+        <div class="item-row" style="margin-bottom:4px">
+          <span style="font-size:12px;font-weight:600;color:var(--mid)">รายการ</span>
+          <span style="font-size:12px;font-weight:600;color:var(--mid)">ราคา (฿)</span>
+          <span></span>
+        </div>
+        <div id="itemsList"></div>
+        <button type="button" class="add-item-btn" onclick="addItem()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          เพิ่มรายการ
         </button>
-      </div>
-      <div class="hint" style="margin-top:6px">กรอกแล้วกด "บันทึก" เพื่อเก็บไว้ใช้ครั้งหน้า</div>
-    </div>
-
-    <div id="contactsSection" style="margin-bottom:20px;display:none">
-      <div class="contacts-label">รายชื่อที่บันทึกไว้</div>
-      <div class="contacts-bar" id="contactsBar"></div>
-    </div>
-
-    <div class="field" id="amountField">
-      <label for="amountInput">จำนวนเงิน</label>
-      <div class="amount-row">
-        <div class="input-wrap">
-          <input type="number" id="amountInput" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
+        <div class="items-total">
+          <span>รวมทั้งหมด</span>
+          <span class="total-amt" id="itemsTotal">฿0.00</span>
         </div>
-        <div class="currency-badge">THB ฿</div>
       </div>
-      <div class="hint">ไม่ระบุจำนวนเงิน = ให้ผู้จ่ายกรอกเอง</div>
-    </div>
 
-    <div id="quickSection">
-      <div class="quick-label">จำนวนที่ใช้บ่อย</div>
-      <div class="quick-btns">
-        <button class="quick-btn" onclick="setAmount(20)">฿20</button>
-        <button class="quick-btn" onclick="setAmount(50)">฿50</button>
-        <button class="quick-btn" onclick="setAmount(100)">฿100</button>
-        <button class="quick-btn" onclick="setAmount(200)">฿200</button>
-        <button class="quick-btn" onclick="setAmount(500)">฿500</button>
-        <button class="quick-btn" onclick="setAmount(1000)">฿1,000</button>
+      <!-- โหมดหารบิล -->
+      <div class="split-bar">
+        <div>
+          <div class="split-info">หารบิล (Split Bill)</div>
+          <div class="split-sub" id="splitPreview">จ่ายเต็มจำนวน (1 คน)</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" onclick="changeSplit(-1)" aria-label="ลดจำนวนคน">−</button>
+          <span class="step-val" id="splitVal">1 คน</span>
+          <button type="button" class="step-btn" onclick="changeSplit(1)" aria-label="เพิ่มจำนวนคน">+</button>
+        </div>
       </div>
-    </div>
 
-    <label class="items-toggle" id="itemsToggle" onclick="toggleItems()">
-      <div class="toggle-track"></div>
-      <span class="toggle-label">เพิ่มรายการสินค้า <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--mid)">(ไม่บังคับ)</span></span>
-    </label>
-
-    <div class="items-section" id="itemsSection">
-      <div class="item-row" style="margin-bottom:4px">
-        <span style="font-size:12px;font-weight:600;color:var(--mid);letter-spacing:0.04em">รายการ</span>
-        <span style="font-size:12px;font-weight:600;color:var(--mid);letter-spacing:0.04em">ราคา (฿)</span>
-        <span></span>
+      <!-- หมายเหตุบนสลิป -->
+      <div class="field">
+        <label for="noteInput">หมายเหตุบนสลิป <span style="font-weight:400;color:var(--mid);text-transform:none;letter-spacing:0">(ไม่บังคับ)</span></label>
+        <input type="text" id="noteInput" class="no-icon" placeholder="เช่น ค่าข้าวเที่ยง, หารค่าหมูกระทะ" maxlength="80">
       </div>
-      <div id="itemsList"></div>
-      <button class="add-item-btn" onclick="addItem()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        เพิ่มรายการ
-      </button>
-      <div class="items-total">
-        <span>รวมทั้งหมด</span>
-        <span class="total-amt" id="itemsTotal">฿0.00</span>
-      </div>
-    </div>
 
-    <button class="gen-btn" onclick="generate()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-        <rect x="3" y="14" width="7" height="7"/>
-        <path d="M14 14h.01M14 17h.01M17 14h.01M17 17h3"/>
-      </svg>
-      สร้าง QR Code
-    </button>
-
-    <div id="result">
-      <div class="divider"></div>
-      <div class="result-header">สแกนเพื่อชำระเงิน</div>
-      <div class="qr-frame">
-        <div id="qrcode"></div>
-      </div>
-      <div class="amount-display" id="amountDisplay"></div>
-      <div id="resultItems" style="width:100%;padding:0 4px;margin-bottom:4px;display:none"></div>
-      <div class="to-display" id="toDisplay"></div>
-      <button class="save-btn" onclick="saveQR()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      <button type="button" class="gen-btn" onclick="generate()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <path d="M14 14h.01M14 17h.01M17 14h.01M17 17h3"/>
         </svg>
-        บันทึกรูป QR
+        สร้าง QR Code
       </button>
-      <div class="pp-badge">PromptPay · Bank of Thailand Standard</div>
-    </div>
+
+      <div id="result">
+        <div class="divider"></div>
+        <div class="result-header">สแกนเพื่อชำระเงิน</div>
+        <div class="qr-frame">
+          <div id="qrcode"></div>
+        </div>
+        <div class="amount-display" id="amountDisplay"></div>
+        <div id="splitResultBadge" style="display:none"><span class="split-badge" id="splitResultText"></span></div>
+        <div id="noteResultWrap" style="display:none"><div class="note-display" id="noteResultText"></div></div>
+        <div id="resultItems" style="width:100%;padding:0 4px;margin-bottom:6px;display:none"></div>
+        <div class="to-display" id="toDisplay"></div>
+        <div class="result-actions">
+          <button type="button" class="save-btn" onclick="saveCurrentQR()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            บันทึกรูป QR
+          </button>
+          <button type="button" class="save-btn secondary" onclick="copyCurrentBill()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            คัดลอกข้อความ
+          </button>
+        </div>
+        <div class="pp-badge">PromptPay · Bank of Thailand Standard</div>
+      </div>
     </div><!-- /tabQR -->
 
+    <!-- ==================== TAB 2: DEBT BOOK ==================== -->
     <div id="tabDebt" style="display:none">
       <div id="debtListView">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px">
           <div style="font-size:18px;font-weight:700;color:var(--navy)">📒 สมุดหนี้</div>
           <div style="display:flex;gap:6px">
-            <button type="button" onclick="document.getElementById('debtorImport').click()" title="กู้คืนจากไฟล์สำรอง" style="height:32px;padding:0 12px;border:1.5px solid #e2e8f0;background:#fff;border-radius:9px;font-family:Sarabun,Tahoma,sans-serif;font-size:12px;font-weight:600;color:#64748b;cursor:pointer">กู้คืน</button>
-            <button type="button" onclick="exportDebtors()" title="สำรองข้อมูลเป็นไฟล์" style="height:32px;padding:0 12px;border:1.5px solid #e2e8f0;background:#fff;border-radius:9px;font-family:Sarabun,Tahoma,sans-serif;font-size:12px;font-weight:600;color:#64748b;cursor:pointer">⤓ สำรอง</button>
+            <button type="button" onclick="document.getElementById('backupImport').click()" title="กู้คืนข้อมูลทั้งแอป" style="height:32px;padding:0 11px;border:1.5px solid #e2e8f0;background:#fff;border-radius:9px;font-family:inherit;font-size:12px;font-weight:600;color:#64748b;cursor:pointer">กู้คืน</button>
+            <button type="button" onclick="exportFullBackup()" title="สำรองข้อมูลทั้งแอป" style="height:32px;padding:0 11px;border:1.5px solid #e2e8f0;background:#fff;border-radius:9px;font-family:inherit;font-size:12px;font-weight:600;color:#64748b;cursor:pointer">⤓ สำรอง</button>
           </div>
         </div>
-        <button type="button" onclick="addDebtor()" style="width:100%;height:48px;border:none;background:var(--navy);border-radius:12px;font-family:Sarabun,Tahoma,sans-serif;font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px">
+
+        <div class="debt-summary-box" id="debtSummaryBox">
+          <div>
+            <div class="debt-summary-label">ยอดค้างรับรวมทั้งหมด</div>
+            <div class="debt-summary-val" id="debtGrandTotal">฿0.00</div>
+          </div>
+          <div class="debt-summary-cnt" id="debtGrandCount">0 คน</div>
+        </div>
+
+        <button type="button" onclick="addDebtor()" style="width:100%;height:48px;border:none;background:var(--navy);border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           เพิ่มลูกหนี้
         </button>
+
         <div id="debtorList" style="display:flex;flex-direction:column;gap:8px"></div>
-        <div id="debtorEmpty" class="hint" style="margin-top:8px;text-align:center;padding:24px 8px;line-height:1.7">ยังไม่มีลูกหนี้<br>กด “เพิ่มลูกหนี้” เพื่อเริ่ม แล้วบันทึกรายการที่ติดไว้<br>กดเลือกคนไหนก็เปิดหน้าของเขา สร้าง QR ยอดรวมให้สแกนจ่ายได้ทันที</div>
+        <div id="debtorEmpty" class="hint" style="margin-top:8px;text-align:center;padding:22px 8px;line-height:1.7">ยังไม่มีลูกหนี้<br>กด “เพิ่มลูกหนี้” เพื่อจดรายการที่ติดไว้<br>แล้วสร้าง QR ยอดคงเหลือให้สแกนจ่ายได้ทันที</div>
+
+        <!-- ประวัติที่ชำระแล้ว -->
+        <div id="historySection" class="history-section" style="display:none">
+          <button type="button" class="history-toggle" onclick="toggleHistory()">
+            <span id="historyTitle">ประวัติที่ชำระแล้ว (0)</span>
+            <span id="historyArrow">▾</span>
+          </button>
+          <div id="historyList" class="history-list" style="display:none"></div>
+        </div>
       </div>
 
       <div id="debtDetail" style="display:none">
-        <button type="button" onclick="backToDebtList()" style="display:inline-flex;align-items:center;gap:4px;height:36px;border:none;background:transparent;color:var(--navy);font-family:Sarabun,Tahoma,sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:10px;padding:0">‹ สมุดหนี้</button>
+        <button type="button" onclick="backToDebtList()" style="display:inline-flex;align-items:center;gap:4px;height:36px;border:none;background:transparent;color:var(--navy);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;padding:0">‹ สมุดหนี้</button>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">
           <div id="debtorName" style="font-size:22px;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
           <button type="button" onclick="renameDebtor()" aria-label="แก้ชื่อ" style="flex-shrink:0;width:30px;height:30px;border:1.5px solid #e2e8f0;background:#fff;border-radius:8px;cursor:pointer;color:#64748b;display:flex;align-items:center;justify-content:center">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
           </button>
         </div>
-        <div style="font-size:13px;color:var(--mid);margin-bottom:16px">รายการที่ติด<span id="debtorSaved" style="opacity:0;transition:opacity .3s;color:#16a34a;margin-left:6px">✓ บันทึกแล้ว</span></div>
+        <div style="font-size:13px;color:var(--mid);margin-bottom:14px">รายการที่ติด<span id="debtorSaved" style="opacity:0;transition:opacity .3s;color:var(--green);margin-left:6px">✓ บันทึกแล้ว</span></div>
 
         <div class="item-row" style="margin-bottom:4px">
-          <span style="font-size:12px;font-weight:600;color:var(--mid);letter-spacing:0.04em">รายการ</span>
-          <span style="font-size:12px;font-weight:600;color:var(--mid);letter-spacing:0.04em">ราคา (฿)</span>
+          <span style="font-size:12px;font-weight:600;color:var(--mid)">รายการ</span>
+          <span style="font-size:12px;font-weight:600;color:var(--mid)">ราคา (฿)</span>
           <span></span>
         </div>
         <div id="dItemsList"></div>
-        <button class="add-item-btn" onclick="dAddItem(true)">
+        <button type="button" class="add-item-btn" onclick="dAddItem(true)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           เพิ่มรายการ
         </button>
+
+        <!-- ประวัติการชำระบางส่วนของลูกหนี้คนนี้ -->
+        <div id="dPaymentsBox" class="debt-pay-box" style="display:none"></div>
+
         <div class="items-total">
-          <span>รวมที่ต้องเก็บ</span>
+          <span id="dTotalLabel">รวมที่ต้องเก็บ</span>
           <span class="total-amt" id="dItemsTotal">฿0.00</span>
         </div>
 
-        <button class="gen-btn" onclick="generateForDebtor()" style="margin-top:18px">
+        <button type="button" class="gen-btn" onclick="generateForDebtor()" style="margin-top:16px">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h.01M14 17h.01M17 14h.01M17 17h3"/>
           </svg>
           สร้าง QR เก็บเงิน
         </button>
+
+        <div class="debt-action-row">
+          <button type="button" class="debt-btn-sec debt-btn-partial" onclick="recordPartialPayment()">รับชำระบางส่วน</button>
+          <button type="button" class="debt-btn-sec debt-btn-paid" onclick="markDebtorPaid()">✓ จ่ายครบแล้ว</button>
+        </div>
+
+        <button type="button" class="save-btn secondary" onclick="copyDebtorBill()" style="width:100%;margin-top:10px">
+          คัดลอกข้อความสรุปหนี้
+        </button>
       </div>
 
-      <input type="file" id="debtorImport" accept="application/json,.json" style="display:none" onchange="importDebtors(event)">
+      <input type="file" id="backupImport" accept="application/json,.json" style="display:none" onchange="importFullBackup(event)">
     </div>
   </div>
 </div>
@@ -770,13 +614,73 @@
 </nav>
 
 <script>
-// ---------- Escape HTML (prevent XSS from user-entered names) ----------
+// ==================== Helpers ====================
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-// ---------- PromptPay payload builder ----------
+function fmtBaht(n) {
+  return '฿' + (Number(n) || 0).toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+const TH_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function fmtShortDate(iso) {
+  if (!iso) return '';
+  const parts = String(iso).split('-');
+  if (parts.length !== 3) return iso;
+  const m = parseInt(parts[1], 10) - 1;
+  const day = parseInt(parts[2], 10);
+  return (m >= 0 && m < 12) ? `${day} ${TH_MONTHS[m]}` : iso;
+}
+
+function fmtNowThai() {
+  const d = new Date();
+  const day = d.getDate();
+  const mon = TH_MONTHS[d.getMonth()];
+  const yr = d.getFullYear() + 543;
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${day} ${mon} ${yr} · ${hh}:${mm} น.`;
+}
+
+function formatAccountDisplay(acct) {
+  const raw = String(acct || '').replace(/[-\s]/g, '');
+  if (raw.length === 10) return `มือถือ ${raw.slice(0,3)}-${raw.slice(3,6)}-${raw.slice(6)}`;
+  if (raw.length === 13) return `บัตร ปชช. ${raw.slice(0,1)}-${raw.slice(1,5)}-${raw.slice(5,10)}-${raw.slice(10,12)}-${raw.slice(12)}`;
+  if (raw.length === 15) return `e-Wallet ${raw.slice(0,5)}-${raw.slice(5,10)}-${raw.slice(10)}`;
+  return raw;
+}
+
+// ตรวจสอบ Checksum เลขบัตรประชาชน 13 หลัก (Mod-11)
+function isValidThaiID(id) {
+  if (!/^\d{13}$/.test(id)) return false;
+  let sum = 0;
+  for (let i = 0; i < 12; i++) sum += parseInt(id[i], 10) * (13 - i);
+  const check = (11 - (sum % 11)) % 10;
+  return check === parseInt(id[12], 10);
+}
+
+function validateAccountString(rawInput) {
+  const raw = String(rawInput || '').replace(/[-\s]/g, '');
+  if (raw.length === 10 && /^0[6-9]\d{8}$/.test(raw)) return { ok: true, account: raw, type: 'mobile' };
+  if (raw.length === 13 && /^\d{13}$/.test(raw)) {
+    if (!isValidThaiID(raw)) return { ok: false, error: 'เลขบัตร ปชช. 13 หลักไม่ถูกต้อง (Checksum ไม่ตรง)' };
+    return { ok: true, account: raw, type: 'id' };
+  }
+  if (raw.length === 15 && /^\d{15}$/.test(raw)) return { ok: true, account: raw, type: 'ewallet' };
+  return { ok: false, error: 'กรุณากรอกมือถือ 10 หลัก, บัตร ปชช. 13 หลัก หรือ e-Wallet 15 หลัก' };
+}
+
+// ==================== PromptPay Payload (EMVCo) ====================
 function crc16(data) {
   let crc = 0xFFFF;
   for (let i = 0; i < data.length; i++) {
@@ -794,44 +698,44 @@ function tlv(tag, value) {
 }
 
 function buildPromptPayPayload(account, amount) {
-  // normalize
-  account = account.replace(/[-\s]/g, '');
-
+  account = String(account || '').replace(/[-\s]/g, '');
   let proxyType, proxyValue;
   if (account.length === 10) {
-    // mobile
     proxyType = '01';
-    proxyValue = '0066' + account.slice(1); // +66 format
-  } else {
-    // national ID or tax ID (13 digits)
+    proxyValue = '0066' + account.slice(1);
+  } else if (account.length === 13) {
     proxyType = '02';
+    proxyValue = account;
+  } else {
+    proxyType = '03'; // e-Wallet 15 digits
     proxyValue = account;
   }
 
-  const aid = 'A000000677010111';                  // PromptPay AID (value only, 16 chars)
+  const aid = 'A000000677010111';
   const merchantInfo = tlv('00', aid) + tlv(proxyType, proxyValue);
+  const hasAmt = typeof amount === 'number' && !isNaN(amount) && amount > 0;
 
   let payload =
-    tlv('00', '01') +                             // payload format indicator
-    tlv('01', '11') +                             // point of initiation: static(12) / dynamic(11 with amount)
-    tlv('29', merchantInfo) +                     // merchant account info
-    tlv('52', '0000') +                           // merchant category code
-    tlv('53', '764') +                            // currency (THB)
-    (amount ? tlv('54', amount.toFixed(2)) : '') +// transaction amount
-    tlv('58', 'TH') +                             // country code
-    '6304';                                       // CRC tag placeholder
+    tlv('00', '01') +                             // Payload Format Indicator
+    tlv('01', hasAmt ? '12' : '11') +             // 11 = Static (no amount), 12 = Dynamic (with amount)
+    tlv('29', merchantInfo) +                     // Merchant Account Information
+    tlv('52', '0000') +                           // Merchant Category Code
+    tlv('53', '764') +                            // Transaction Currency (THB)
+    (hasAmt ? tlv('54', amount.toFixed(2)) : '') +// Transaction Amount
+    tlv('58', 'TH') +                             // Country Code
+    '6304';                                       // CRC Tag + Length
 
   payload += crc16(payload);
   return payload;
 }
 
-// ---------- Toast ----------
+// ==================== Toast / Confirm / Prompt / Clipboard ====================
 function showToast(msg, color) {
   let t = document.getElementById('toast');
   if (!t) {
     t = document.createElement('div');
     t.id = 'toast';
-    t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a2744;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;font-family:Sarabun,Tahoma,sans-serif;opacity:0;transition:opacity 0.25s,transform 0.25s;z-index:9999;white-space:nowrap;pointer-events:none;max-width:90vw;text-align:center';
+    t.style.cssText = 'position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:#1a2744;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;font-family:inherit;opacity:0;transition:opacity 0.25s,transform 0.25s;z-index:10005;white-space:nowrap;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,0.3)';
     document.body.appendChild(t);
   }
   t.textContent = msg;
@@ -841,42 +745,113 @@ function showToast(msg, color) {
   clearTimeout(t._timer);
   t._timer = setTimeout(() => {
     t.style.opacity = '0';
-    t.style.transform = 'translateX(-50%) translateY(20px)';
-  }, 2200);
+    t.style.transform = 'translateX(-50%) translateY(16px)';
+  }, 2400);
 }
 
-// ---------- Inline confirm (mobile-safe) ----------
-function showConfirm(msg, onYes) {
+function showConfirm(msg, onYes, yesLabel, yesColor) {
   let overlay = document.getElementById('confirmOverlay');
   if (!overlay) {
     overlay = document.createElement('div');
     overlay.id = 'confirmOverlay';
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:9998;padding:20px';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:10002;padding:20px';
     overlay.innerHTML = `
-      <div style="background:#fff;border-radius:16px;padding:24px;max-width:320px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.2)">
-        <div id="confirmMsg" style="font-size:15px;color:#1e293b;font-family:Sarabun,Tahoma,sans-serif;margin-bottom:20px;text-align:center;line-height:1.5"></div>
+      <div style="background:#fff;border-radius:16px;padding:24px;max-width:320px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.25)">
+        <div id="confirmMsg" style="font-size:15px;color:#1e293b;margin-bottom:20px;text-align:center;line-height:1.55"></div>
         <div style="display:flex;gap:10px">
-          <button id="confirmNo" style="flex:1;height:44px;border:2px solid #e2e8f0;background:#fff;border-radius:10px;font-family:Sarabun,Tahoma,sans-serif;font-size:15px;color:#64748b;cursor:pointer">ยกเลิก</button>
-          <button id="confirmYes" style="flex:1;height:44px;border:none;background:#ef4444;border-radius:10px;font-family:Sarabun,Tahoma,sans-serif;font-size:15px;font-weight:700;color:#fff;cursor:pointer">ลบ</button>
+          <button id="confirmNo" style="flex:1;height:44px;border:2px solid #e2e8f0;background:#fff;border-radius:10px;font-family:inherit;font-size:15px;color:#64748b;cursor:pointer">ยกเลิก</button>
+          <button id="confirmYes" style="flex:1;height:44px;border:none;background:#ef4444;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer">ยืนยัน</button>
         </div>
       </div>`;
     document.body.appendChild(overlay);
   }
   document.getElementById('confirmMsg').textContent = msg;
+  const yesBtn = document.getElementById('confirmYes');
+  yesBtn.textContent = yesLabel || 'ลบ';
+  yesBtn.style.background = yesColor || '#ef4444';
   overlay.style.display = 'flex';
   document.getElementById('confirmNo').onclick = () => { overlay.style.display = 'none'; };
-  document.getElementById('confirmYes').onclick = () => { overlay.style.display = 'none'; onYes(); };
+  yesBtn.onclick = () => { overlay.style.display = 'none'; onYes(); };
 }
 
-// ---------- Contacts (localStorage) ----------
-function loadContacts() {
-  try { return JSON.parse(localStorage.getItem('pp_contacts') || '[]'); }
-  catch { return []; }
+function promptInput(title, defVal, onOk, opts) {
+  const o = opts || {};
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:10003;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;padding:20px';
+  ov.innerHTML =
+    '<div style="background:#fff;border-radius:16px;padding:22px;max-width:340px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.25)">' +
+      '<div style="font-size:15px;font-weight:700;color:#1e293b;margin-bottom:12px">' + esc(title) + '</div>' +
+      '<input id="promptField" type="' + (o.type || 'text') + '" ' + (o.inputmode ? 'inputmode="' + o.inputmode + '" ' : '') + (o.step ? 'step="' + o.step + '" ' : '') + 'value="' + esc(defVal || '') + '" placeholder="' + esc(o.placeholder || '') + '" style="width:100%;height:48px;border:2px solid #e2e8f0;border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;outline:none">' +
+      '<div style="display:flex;gap:10px;margin-top:16px">' +
+        '<button id="promptCancel" style="flex:1;height:46px;border:2px solid #e2e8f0;background:#fff;border-radius:10px;font-family:inherit;font-size:15px;color:#64748b;cursor:pointer">ยกเลิก</button>' +
+        '<button id="promptOk" style="flex:1;height:46px;border:none;background:#1a2744;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer">ตกลง</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(ov);
+  const field = ov.querySelector('#promptField');
+  setTimeout(() => { field.focus(); field.select(); }, 50);
+  const close = () => ov.remove();
+  const ok = () => { const v = field.value; close(); onOk(v); };
+  ov.querySelector('#promptCancel').onclick = close;
+  ov.querySelector('#promptOk').onclick = ok;
+  field.addEventListener('keydown', ev => { if (ev.key === 'Enter') ok(); });
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
 }
 
-function saveContacts(list) {
-  try { localStorage.setItem('pp_contacts', JSON.stringify(list)); } catch(e) {}
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast('✓ คัดลอกข้อความแล้ว');
+      return;
+    }
+  } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('✓ คัดลอกข้อความแล้ว');
+  } catch (e) {
+    showToast('คัดลอกไม่สำเร็จ', '#ef4444');
+  }
+  ta.remove();
 }
+
+// ==================== Storage (Contacts, Last Account, Debtors, History) ====================
+function loadJSON(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+  catch { return fallback; }
+}
+function saveJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+
+function saveLastAccount() {
+  const account = document.getElementById('accountInput').value.trim();
+  const name = document.getElementById('nameInput').value.trim();
+  saveJSON('pp_last_account', { account, name });
+}
+
+function restoreLastAccount() {
+  const last = loadJSON('pp_last_account', null);
+  if (last && last.account) {
+    document.getElementById('accountInput').value = last.account;
+    document.getElementById('nameInput').value = last.name || '';
+  } else {
+    const contacts = loadJSON('pp_contacts', []);
+    if (contacts.length > 0) {
+      document.getElementById('accountInput').value = contacts[0].account;
+      document.getElementById('nameInput').value = contacts[0].name || '';
+    }
+  }
+}
+
+// ==================== Contacts ====================
+function loadContacts() { return loadJSON('pp_contacts', []); }
+function saveContacts(list) { saveJSON('pp_contacts', list); }
 
 function renderContacts() {
   const list = loadContacts();
@@ -885,11 +860,11 @@ function renderContacts() {
   if (!section || !bar) return;
   if (list.length === 0) { section.style.display = 'none'; return; }
   section.style.display = 'block';
+  const curAcct = (document.getElementById('accountInput').value || '').replace(/[-\s]/g, '');
   bar.innerHTML = '';
   list.forEach((c, i) => {
     const chip = document.createElement('div');
-    chip.className = 'contact-chip';
-    chip.id = 'chip-' + i;
+    chip.className = 'contact-chip' + (c.account === curAcct ? ' active' : '');
     const displayName = c.name || c.account;
     const displayNum = c.name ? c.account : '';
     chip.innerHTML = `
@@ -897,7 +872,7 @@ function renderContacts() {
         <div class="chip-name">${esc(displayName)}</div>
         ${displayNum ? `<div class="chip-num">${esc(displayNum)}</div>` : ''}
       </div>
-      <button class="chip-del" onclick="deleteContact(event,${i})" aria-label="ลบรายชื่อ" title="ลบ">
+      <button type="button" class="chip-del" onclick="deleteContact(event,${i})" aria-label="ลบรายชื่อ" title="ลบ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>`;
     bar.appendChild(chip);
@@ -905,22 +880,21 @@ function renderContacts() {
 }
 
 function selectContact(i) {
-  const list = loadContacts();
-  const c = list[i];
+  const c = loadContacts()[i];
+  if (!c) return;
   document.getElementById('accountInput').value = c.account;
   document.getElementById('nameInput').value = c.name || '';
-  document.querySelectorAll('.contact-chip').forEach((el, idx) => {
-    el.classList.toggle('active', idx === i);
-  });
-  // clear validation error if any
+  saveLastAccount();
+  renderContacts();
   document.getElementById('accountInput').classList.remove('error');
   document.getElementById('accountErr').classList.remove('show');
 }
 
 function saveContact() {
-  const account = document.getElementById('accountInput').value.replace(/[-\s]/g,'');
+  const check = validateAccountString(document.getElementById('accountInput').value);
+  if (!check.ok) { showToast(check.error, '#ef4444'); return; }
+  const account = check.account;
   const name = document.getElementById('nameInput').value.trim();
-  if (!account) { showToast('กรุณากรอกเบอร์หรือเลขบัตรก่อนบันทึก', '#ef4444'); return; }
   const list = loadContacts();
   const exists = list.findIndex(c => c.account === account);
   if (exists >= 0) {
@@ -931,6 +905,7 @@ function saveContact() {
     showToast('✓ บันทึกแล้ว: ' + (name || account));
   }
   saveContacts(list);
+  saveLastAccount();
   renderContacts();
 }
 
@@ -938,6 +913,7 @@ function deleteContact(e, i) {
   e.stopPropagation();
   const list = loadContacts();
   const c = list[i];
+  if (!c) return;
   showConfirm('ลบ "' + (c.name || c.account) + '" ออกจากรายชื่อ?', () => {
     const updated = loadContacts();
     updated.splice(i, 1);
@@ -947,53 +923,679 @@ function deleteContact(e, i) {
   });
 }
 
-// init — fire on both events for reliability
-document.addEventListener('DOMContentLoaded', renderContacts);
-window.addEventListener('load', renderContacts);
+// ==================== QR Tab Logic ====================
+let itemsOpen = false;
+let itemCount = 0;
+let splitCount = 1;
+let lastGeneratedState = null; // เก็บข้อมูลสลิปล่าสุดของแท็บ QR (ไม่พึ่ง DOM innerText)
 
-// ---------- สมุดหนี้ (Debt book) ----------
+function toggleItems() {
+  itemsOpen = !itemsOpen;
+  document.getElementById('itemsToggle').classList.toggle('on', itemsOpen);
+  document.getElementById('itemsSection').classList.toggle('open', itemsOpen);
+  document.getElementById('amountField').style.display = itemsOpen ? 'none' : '';
+  document.getElementById('quickSection').style.display = itemsOpen ? 'none' : '';
+  if (itemsOpen && document.getElementById('itemsList').children.length === 0) addItem();
+  updateSplitPreview();
+}
+
+function addItem() {
+  const list = document.getElementById('itemsList');
+  const id = ++itemCount;
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.id = `item-${id}`;
+  row.innerHTML = `
+    <input type="text" placeholder="ชื่อรายการ" oninput="calcTotal()">
+    <input type="number" placeholder="0.00" min="0" step="0.01" inputmode="decimal" oninput="calcTotal()">
+    <button type="button" class="del-btn" onclick="removeItem(${id})" aria-label="ลบรายการ">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>`;
+  list.appendChild(row);
+  row.querySelector('input').focus();
+}
+
+function removeItem(id) {
+  const el = document.getElementById(`item-${id}`);
+  if (el) el.remove();
+  if (document.getElementById('itemsList').children.length === 0) addItem();
+  calcTotal();
+}
+
+function calcTotal() {
+  let total = 0;
+  document.querySelectorAll('#itemsList .item-row input[type="number"]').forEach(inp => {
+    const v = parseFloat(inp.value);
+    if (!isNaN(v) && v > 0) total += v;
+  });
+  document.getElementById('itemsTotal').textContent = fmtBaht(total);
+  updateSplitPreview();
+  return total;
+}
+
+function getItems() {
+  const items = [];
+  document.querySelectorAll('#itemsList .item-row').forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const name = inputs[0].value.trim();
+    const price = parseFloat(inputs[1].value);
+    if (name || (!isNaN(price) && price > 0)) {
+      items.push({ name: name || '-', price: isNaN(price) ? 0 : price });
+    }
+  });
+  return items;
+}
+
+function getRawTotalAmount() {
+  if (itemsOpen) return calcTotal();
+  const v = parseFloat(document.getElementById('amountInput').value);
+  return (!isNaN(v) && v > 0) ? v : 0;
+}
+
+function changeSplit(delta) {
+  splitCount = Math.max(1, Math.min(99, splitCount + delta));
+  document.getElementById('splitVal').textContent = splitCount + ' คน';
+  updateSplitPreview();
+}
+
+function updateSplitPreview() {
+  const el = document.getElementById('splitPreview');
+  if (!el) return;
+  if (splitCount <= 1) {
+    el.textContent = 'จ่ายเต็มจำนวน (1 คน)';
+    return;
+  }
+  const total = getRawTotalAmount();
+  if (total > 0) {
+    const per = Math.round((total / splitCount) * 100) / 100;
+    el.textContent = `ตกคนละ ${fmtBaht(per)} (จาก ${fmtBaht(total)})`;
+  } else {
+    el.textContent = `หาร ${splitCount} คน (กรอกยอดเงินเพื่อคำนวณ)`;
+  }
+}
+
+function setAmount(val) {
+  document.getElementById('amountInput').value = val;
+  document.querySelectorAll('.quick-btn').forEach(b => {
+    const bv = parseFloat(b.textContent.replace('฿','').replace(',',''));
+    b.classList.toggle('active', bv === val);
+  });
+  updateSplitPreview();
+}
+
+document.getElementById('amountInput').addEventListener('input', () => {
+  const val = parseFloat(document.getElementById('amountInput').value);
+  document.querySelectorAll('.quick-btn').forEach(b => {
+    b.classList.toggle('active', parseFloat(b.textContent.replace('฿','').replace(',','')) === val);
+  });
+  updateSplitPreview();
+});
+
+document.getElementById('accountInput').addEventListener('input', () => {
+  saveLastAccount();
+  renderContacts();
+});
+document.getElementById('nameInput').addEventListener('input', saveLastAccount);
+
+function validateAccountInput() {
+  const input = document.getElementById('accountInput');
+  const err = document.getElementById('accountErr');
+  const res = validateAccountString(input.value);
+  if (res.ok) {
+    input.classList.remove('error');
+    err.classList.remove('show');
+    return res.account;
+  }
+  err.textContent = res.error;
+  input.classList.add('error');
+  err.classList.add('show');
+  return null;
+}
+
+function generate() {
+  const account = validateAccountInput();
+  if (!account) return;
+  saveLastAccount();
+
+  let rawTotal = null;
+  let items = [];
+  if (itemsOpen) {
+    items = getItems();
+    const total = calcTotal();
+    rawTotal = total > 0 ? total : null;
+  } else {
+    const amountStr = document.getElementById('amountInput').value;
+    const parsed = amountStr ? parseFloat(amountStr) : null;
+    if (parsed !== null && (isNaN(parsed) || parsed < 0)) {
+      document.getElementById('amountInput').style.borderColor = 'var(--red)';
+      return;
+    }
+    document.getElementById('amountInput').style.borderColor = '';
+    rawTotal = (parsed && parsed > 0) ? parsed : null;
+  }
+
+  const finalAmount = (rawTotal && splitCount > 1)
+    ? Math.round((rawTotal / splitCount) * 100) / 100
+    : rawTotal;
+
+  const payload = buildPromptPayPayload(account, finalAmount);
+  const container = document.getElementById('qrcode');
+  container.innerHTML = '';
+
+  if (typeof QRCode === 'undefined') {
+    showToast('ไม่พบตัวสร้าง QR กรุณารีเฟรชหน้าเว็บ', '#ef4444');
+    return;
+  }
+  try {
+    new QRCode(container, {
+      text: payload,
+      width: 220,
+      height: 220,
+      colorDark: '#1a2744',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch (err) {
+    showToast('สร้าง QR ไม่สำเร็จ', '#ef4444');
+    return;
+  }
+
+  const name = document.getElementById('nameInput').value.trim();
+  const note = document.getElementById('noteInput').value.trim();
+
+  // เก็บ state ที่แท้จริงไว้ใช้ตอนวาดสลิปและคัดลอกข้อความ
+  lastGeneratedState = {
+    account,
+    name,
+    amount: finalAmount,
+    rawTotal,
+    splitCount: (rawTotal && splitCount > 1) ? splitCount : 1,
+    items: itemsOpen ? items : [],
+    note,
+    debtorName: '',
+    payments: [],
+    payload
+  };
+
+  // Amount UI
+  const ad = document.getElementById('amountDisplay');
+  if (finalAmount) {
+    ad.innerHTML = `${fmtBaht(finalAmount)} <span>บาท</span>`;
+  } else {
+    ad.innerHTML = `<span style="font-size:15px">ไม่ระบุจำนวน — ผู้จ่ายกรอกเอง</span>`;
+  }
+
+  // Split badge UI
+  const splitBadgeWrap = document.getElementById('splitResultBadge');
+  if (lastGeneratedState.splitCount > 1) {
+    document.getElementById('splitResultText').textContent =
+      `หาร ${lastGeneratedState.splitCount} คน (จากยอดรวม ${fmtBaht(rawTotal)})`;
+    splitBadgeWrap.style.display = 'block';
+  } else {
+    splitBadgeWrap.style.display = 'none';
+  }
+
+  // Note UI
+  const noteWrap = document.getElementById('noteResultWrap');
+  if (note) {
+    document.getElementById('noteResultText').textContent = 'หมายเหตุ: ' + note;
+    noteWrap.style.display = 'block';
+  } else {
+    noteWrap.style.display = 'none';
+  }
+
+  // Items UI
+  const resultItems = document.getElementById('resultItems');
+  if (itemsOpen && items.length > 0) {
+    let rows = items.map(it =>
+      `<tr><td>${esc(it.name)}</td><td>${fmtBaht(it.price)}</td></tr>`
+    ).join('');
+    if (rawTotal) {
+      rows += `<tr class="total-row"><td>รวม</td><td>${fmtBaht(rawTotal)}</td></tr>`;
+    }
+    resultItems.innerHTML = `<table class="result-items">${rows}</table>`;
+    resultItems.style.display = 'block';
+  } else {
+    resultItems.style.display = 'none';
+  }
+
+  // To label (esc(name) ป้องกัน XSS)
+  const disp = formatAccountDisplay(account);
+  const toEl = document.getElementById('toDisplay');
+  if (name) {
+    toEl.innerHTML = `<strong style="color:var(--text);font-size:16px">${esc(name)}</strong><br><span style="font-size:13px">${esc(disp)}</span>`;
+  } else {
+    toEl.textContent = `ไปยัง ${disp}`;
+  }
+
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ==================== Shared Bill Text & Slip Canvas Builder ====================
+function buildBillText(opts) {
+  const lines = ['📌 สรุปยอดชำระพร้อมเพย์'];
+  if (opts.debtorName) lines.push(`เรียกเก็บจาก: ${opts.debtorName}`);
+  if (opts.note) lines.push(`หมายเหตุ: ${opts.note}`);
+  if (opts.items && opts.items.length > 0) {
+    lines.push('──────────');
+    opts.items.forEach(it => {
+      const dt = it.date ? ` (${fmtShortDate(it.date)})` : '';
+      lines.push(`• ${it.name || '-'}${dt}: ${fmtBaht(it.price)}`);
+    });
+    if (opts.payments && opts.payments.length > 0) {
+      const paidSum = opts.payments.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
+      lines.push(`• ชำระแล้วบางส่วน: -${fmtBaht(paidSum)}`);
+    }
+    lines.push('──────────');
+  }
+  if (opts.amount && opts.amount > 0) {
+    if (opts.splitCount && opts.splitCount > 1 && opts.rawTotal) {
+      lines.push(`ยอดรวมทั้งหมด: ${fmtBaht(opts.rawTotal)}`);
+      lines.push(`หาร ${opts.splitCount} คน = ${fmtBaht(opts.amount)} / คน`);
+    } else {
+      lines.push(`ยอดที่ต้องชำระ: ${fmtBaht(opts.amount)}`);
+    }
+  } else {
+    lines.push('ยอดชำระ: ไม่ระบุจำนวน (กรอกเอง)');
+  }
+  lines.push('');
+  lines.push(`พร้อมเพย์: ${formatAccountDisplay(opts.account)}`);
+  if (opts.name) lines.push(`ชื่อบัญชี: ${opts.name}`);
+  return lines.join('\n');
+}
+
+function copyCurrentBill() {
+  if (!lastGeneratedState) return;
+  copyTextToClipboard(buildBillText(lastGeneratedState));
+}
+
+async function openSlipModalForOptions(opts) {
+  // สร้าง QR canvas แยกอิสระ (ไม่ต้องแตะ DOM ของแท็บ QR เลย)
+  const payload = opts.payload || buildPromptPayPayload(opts.account, opts.amount);
+  const qrCanvas = document.createElement('canvas');
+  QRCode.toCanvas(qrCanvas, payload, {
+    width: 220,
+    height: 220,
+    colorDark: '#1a2744',
+    colorLight: '#ffffff'
+  });
+
+  const FONT = "'Sarabun', 'Helvetica Neue', Arial, sans-serif";
+  try {
+    await Promise.all([
+      document.fonts.load("700 26px Sarabun"),
+      document.fonts.load("400 14px Sarabun"),
+    ]);
+    await document.fonts.ready;
+  } catch (e) {}
+
+  const scale = 2;
+  const W = 420;
+  const pad = 32;
+  const QRW = 220;
+  const lineH = 26;
+  const hdrH = 58;
+  const qrPad = 14;
+  const usableW = W - pad * 2;
+
+  const mctx = document.createElement('canvas').getContext('2d');
+  const mw = (text, font) => { mctx.font = font + ' ' + FONT; return mctx.measureText(text).width; };
+  const fit = (text, font, maxPx) => {
+    if (mw(text, font) <= maxPx) return text;
+    let s = text;
+    while (s.length > 1 && mw(s + '…', font) > maxPx) s = s.slice(0, -1);
+    return s + '…';
+  };
+
+  const rows = (opts.items || []).filter(it => it.name || it.price > 0);
+  const payments = opts.payments || [];
+  const paidSum = payments.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
+  const hasAmt = typeof opts.amount === 'number' && opts.amount > 0;
+  const hasSplit = hasAmt && opts.splitCount > 1 && opts.rawTotal;
+  const hasNote = Boolean(opts.note && opts.note.trim());
+  const hasDebtor = Boolean(opts.debtorName && opts.debtorName.trim());
+  const nowStr = fmtNowThai();
+
+  // คำนวณความสูงรวมของสลิป
+  let H = hdrH + 16;
+  H += 18; // timestamp
+  if (opts.name) H += 28;
+  H += 22; // account
+  if (hasDebtor) H += 34; // debtor badge
+  H += qrPad + QRW + qrPad;
+  H += hasAmt ? 42 : 30; // amount or static label
+  if (hasSplit) H += 22;
+  if (hasNote) H += 34;
+  if (rows.length > 0) {
+    H += 14 + (rows.length * lineH);
+    if (paidSum > 0) H += lineH;
+    H += 14 + lineH + 12;
+  }
+  H += 28 + pad;
+
+  const out = document.createElement('canvas');
+  out.width = W * scale;
+  out.height = H * scale;
+  const ctx = out.getContext('2d');
+  ctx.scale(scale, scale);
+
+  const drawCenter = (text, fontShort, cx, yy) => {
+    ctx.font = fontShort + ' ' + FONT;
+    ctx.fillText(text, cx - mw(text, fontShort) / 2, yy);
+  };
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'left';
+
+  // Header
+  ctx.fillStyle = '#1a2744';
+  ctx.fillRect(0, 0, W, hdrH);
+  ctx.fillStyle = '#ffffff';
+  ctx.textBaseline = 'middle';
+  drawCenter('QR พร้อมเพย์', 'bold 18px', W / 2, hdrH / 2);
+
+  let y = hdrH + 16;
+  ctx.textBaseline = 'alphabetic';
+
+  // Timestamp
+  ctx.fillStyle = '#94a3b8';
+  drawCenter(nowStr, '12px', W / 2, y + 10);
+  y += 18;
+
+  // Recipient name
+  if (opts.name) {
+    ctx.fillStyle = '#1e293b';
+    drawCenter(fit(opts.name, 'bold 18px', usableW), 'bold 18px', W / 2, y + 20);
+    y += 28;
+  }
+
+  // Account
+  ctx.fillStyle = '#64748b';
+  drawCenter(formatAccountDisplay(opts.account), '14px', W / 2, y + 15);
+  y += 22;
+
+  // Debtor badge
+  if (hasDebtor) {
+    const label = fit('เรียกเก็บจาก: ' + opts.debtorName.trim(), 'bold 14px', usableW - 24);
+    const bw = Math.min(usableW, mw(label, 'bold 14px') + 28);
+    const bx = (W - bw) / 2;
+    ctx.fillStyle = '#eff6ff';
+    ctx.fillRect(bx, y + 4, bw, 26);
+    ctx.fillStyle = '#1d4ed8';
+    drawCenter(label, 'bold 14px', W / 2, y + 22);
+    y += 34;
+  }
+
+  // QR Code
+  y += qrPad;
+  const qrX = (W - QRW) / 2;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(qrX - 4, y - 4, QRW + 8, QRW + 8);
+  ctx.drawImage(qrCanvas, qrX, y, QRW, QRW);
+  y += QRW + qrPad;
+
+  // Amount (แก้บั๊กตอนไม่ระบุยอดเงิน!)
+  if (hasAmt) {
+    ctx.fillStyle = '#1a2744';
+    drawCenter(fmtBaht(opts.amount) + ' บาท', 'bold 26px', W / 2, y + 28);
+    y += 42;
+  } else {
+    ctx.fillStyle = '#64748b';
+    drawCenter('ไม่ระบุจำนวน — ผู้จ่ายกรอกเอง', '15px', W / 2, y + 20);
+    y += 30;
+  }
+
+  // Split info
+  if (hasSplit) {
+    ctx.fillStyle = '#2563eb';
+    drawCenter(`หาร ${opts.splitCount} คน (จากยอดรวม ${fmtBaht(opts.rawTotal)})`, 'bold 13px', W / 2, y + 14);
+    y += 22;
+  }
+
+  // Note
+  if (hasNote) {
+    const noteStr = fit('หมายเหตุ: ' + opts.note.trim(), '13px', usableW - 20);
+    const nw = Math.min(usableW, mw(noteStr, '13px') + 24);
+    ctx.fillStyle = '#fefce8';
+    ctx.fillRect((W - nw) / 2, y + 4, nw, 26);
+    ctx.fillStyle = '#854d0e';
+    drawCenter(noteStr, '13px', W / 2, y + 21);
+    y += 34;
+  }
+
+  // Items table
+  if (rows.length > 0) {
+    y += 14;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+    y += lineH - 4;
+
+    const ROWGAP = 24;
+    rows.forEach(item => {
+      const priceStr = fmtBaht(item.price);
+      const priceW = mw(priceStr, '14px');
+      const label = item.date ? `${item.name || '-'} (${fmtShortDate(item.date)})` : (item.name || '-');
+      ctx.font = '14px ' + FONT;
+      ctx.fillStyle = '#1e293b';
+      ctx.fillText(priceStr, (W - pad) - priceW, y);
+      ctx.fillText(fit(label, '14px', usableW - priceW - ROWGAP), pad, y);
+      y += lineH;
+    });
+
+    if (paidSum > 0) {
+      const paidStr = '-' + fmtBaht(paidSum);
+      const paidW = mw(paidStr, '14px');
+      ctx.font = '14px ' + FONT;
+      ctx.fillStyle = '#16a34a';
+      ctx.fillText('ชำระแล้วบางส่วน', pad, y);
+      ctx.fillText(paidStr, (W - pad) - paidW, y);
+      y += lineH;
+    }
+
+    y += 6;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+    y += lineH;
+
+    const itemsTotal = rows.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
+    const finalTableVal = Math.max(0, itemsTotal - paidSum);
+    const totalLabel = paidSum > 0 ? 'คงเหลือ' : 'รวม';
+    const totalStr = fmtBaht(finalTableVal);
+    ctx.font = 'bold 15px ' + FONT;
+    ctx.fillStyle = '#1a2744';
+    ctx.fillText(totalLabel, pad, y);
+    ctx.fillText(totalStr, (W - pad) - mw(totalStr, 'bold 15px'), y);
+    y += 12;
+  }
+
+  y += 20;
+  ctx.fillStyle = '#cbd5e1';
+  drawCenter('PromptPay · Bank of Thailand Standard', '11px', W / 2, y);
+
+  const fileName = opts.debtorName
+    ? `promptpay-${opts.debtorName.trim().slice(0,20)}.png`
+    : 'promptpay-qr.png';
+  const dataUrl = out.toDataURL('image/png');
+  const blob = await new Promise(res => out.toBlob(res, 'image/png'));
+  showImageModal(dataUrl, blob, fileName, buildBillText(opts));
+}
+
+function saveCurrentQR() {
+  if (!lastGeneratedState) return;
+  openSlipModalForOptions(lastGeneratedState);
+}
+
+function showImageModal(dataUrl, blob, fileName, billText) {
+  const old = document.getElementById('imgModal');
+  if (old) old.remove();
+
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  const modal = document.createElement('div');
+  modal.id = 'imgModal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,0.92);' +
+    'display:flex;flex-direction:column;font-family:inherit';
+
+  const scroll = document.createElement('div');
+  scroll.style.cssText = 'flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;' +
+    'display:flex;flex-direction:column;align-items:center;gap:14px;' +
+    'padding:calc(20px + env(safe-area-inset-top)) 16px 16px';
+
+  const hint = document.createElement('div');
+  hint.style.cssText = 'color:#fff;font-size:14px;line-height:1.55;text-align:center;opacity:0.92;max-width:360px;flex-shrink:0';
+  hint.innerHTML = isIOS
+    ? 'กดค้างที่รูป แล้วเลือก “บันทึกภาพ”<br>หรือกดปุ่มแชร์ด้านล่าง'
+    : 'กดปุ่มดาวน์โหลดด้านล่างเพื่อบันทึกรูป';
+
+  const img = document.createElement('img');
+  img.src = dataUrl;
+  img.alt = 'QR พร้อมเพย์';
+  img.style.cssText = 'display:block;width:100%;max-width:380px;height:auto;flex-shrink:0;' +
+    'border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,0.45);background:#fff';
+
+  scroll.appendChild(hint);
+  scroll.appendChild(img);
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'flex-shrink:0;display:flex;gap:10px;background:rgba(15,23,42,0.96);' +
+    'padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,0.1)';
+
+  const file = blob ? new File([blob], fileName, { type: 'image/png' }) : null;
+  const canShareFile = file && navigator.canShare && navigator.canShare({ files: [file] });
+
+  const primary = document.createElement('button');
+  primary.style.cssText = 'flex:2;height:48px;border:none;border-radius:12px;background:#fff;color:#1a2744;' +
+    'font-family:inherit;font-size:15px;font-weight:700;cursor:pointer';
+  if (canShareFile) {
+    primary.textContent = '↗ แชร์ / บันทึก';
+    primary.onclick = async () => {
+      try { await navigator.share({ files: [file], title: 'QR พร้อมเพย์' }); }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    };
+  } else {
+    primary.textContent = '⬇ ดาวน์โหลด';
+    primary.onclick = () => {
+      const a = document.createElement('a');
+      a.href = dataUrl; a.download = fileName;
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast('✓ บันทึกรูป QR แล้ว');
+    };
+  }
+
+  const copyBtn = document.createElement('button');
+  copyBtn.textContent = 'คัดลอก';
+  copyBtn.style.cssText = 'flex:1;height:48px;border:1.5px solid rgba(255,255,255,0.35);border-radius:12px;' +
+    'background:rgba(255,255,255,0.08);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer';
+  copyBtn.onclick = () => copyTextToClipboard(billText);
+
+  const close = document.createElement('button');
+  close.textContent = 'ปิด';
+  close.style.cssText = 'flex:1;height:48px;border:1.5px solid rgba(255,255,255,0.35);border-radius:12px;' +
+    'background:transparent;color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer';
+  close.onclick = () => modal.remove();
+
+  bar.appendChild(primary);
+  bar.appendChild(copyBtn);
+  bar.appendChild(close);
+  modal.appendChild(scroll);
+  modal.appendChild(bar);
+  scroll.addEventListener('click', e => { if (e.target === scroll) modal.remove(); });
+  document.body.appendChild(modal);
+}
+
+// ==================== สมุดหนี้ (Debt Book) ====================
 let activeDebtorId = null;
-let _persistTimer = null;
+let dItemCount = 0;
+let historyOpen = false;
 
-function loadDebtors() {
-  try { return JSON.parse(localStorage.getItem('pp_debtors') || '[]'); }
-  catch { return []; }
-}
-function saveDebtors(list) {
-  try { localStorage.setItem('pp_debtors', JSON.stringify(list)); } catch(e) {}
-}
-function debtorTotal(d) {
+function loadDebtors() { return loadJSON('pp_debtors', []); }
+function saveDebtors(list) { saveJSON('pp_debtors', list); }
+function loadDebtHistory() { return loadJSON('pp_debt_history', []); }
+function saveDebtHistory(list) { saveJSON('pp_debt_history', list); }
+
+function debtorItemsTotal(d) {
   return (d.items || []).reduce((s, it) => s + (parseFloat(it.price) || 0), 0);
 }
-function fmtBaht(n) {
-  return '฿' + n.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
+function debtorPaidTotal(d) {
+  return (d.payments || []).reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
+}
+function debtorRemaining(d) {
+  return Math.max(0, debtorItemsTotal(d) - debtorPaidTotal(d));
 }
 
 function renderDebtors() {
-  const wrap  = document.getElementById('debtorList');
+  const wrap = document.getElementById('debtorList');
   const empty = document.getElementById('debtorEmpty');
   if (!wrap) return;
   const list = loadDebtors();
   wrap.innerHTML = '';
   empty.style.display = list.length ? 'none' : 'block';
+
+  let grandTotal = 0;
   list.forEach(d => {
-    const total = debtorTotal(d);
+    const rem = debtorRemaining(d);
+    const paid = debtorPaidTotal(d);
+    grandTotal += rem;
     const cnt = (d.items || []).filter(it => it.name || it.price).length;
-    const active = d.id === activeDebtorId;
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1.5px solid ' +
-      (active ? '#6366f1' : '#e2e8f0') + ';background:' + (active ? '#eef2ff' : '#fff') + ';cursor:pointer;transition:all .15s';
+    row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;cursor:pointer;transition:all .15s';
     row.innerHTML =
-      '<div style="flex:1;min-width:0" onclick="openDebtor(\'' + d.id + '\')">' +
+      '<div style="flex:1;min-width:0" onclick="openDebtor(\'' + esc(d.id) + '\')">' +
         '<div style="font-weight:700;color:#1e293b;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(d.name) + '</div>' +
-        '<div style="font-size:12px;color:#64748b;margin-top:2px">' + cnt + ' รายการ</div>' +
+        '<div style="font-size:12px;color:#64748b;margin-top:2px">' + cnt + ' รายการ' + (paid > 0 ? ' · จ่ายแล้ว ' + fmtBaht(paid) : '') + '</div>' +
       '</div>' +
-      '<div style="font-weight:700;color:#1a2744;font-size:15px;white-space:nowrap" onclick="openDebtor(\'' + d.id + '\')">' + fmtBaht(total) + '</div>' +
-      '<button onclick="deleteDebtor(event,\'' + d.id + '\')" aria-label="ลบ" style="width:28px;height:28px;border:none;background:#fee2e2;color:#ef4444;border-radius:8px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1">×</button>';
+      '<div style="font-weight:700;color:#1a2744;font-size:15px;white-space:nowrap" onclick="openDebtor(\'' + esc(d.id) + '\')">' + fmtBaht(rem) + '</div>' +
+      '<button type="button" onclick="deleteDebtor(event,\'' + esc(d.id) + '\')" aria-label="ลบ" style="width:28px;height:28px;border:none;background:#fee2e2;color:#ef4444;border-radius:8px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1">×</button>';
     wrap.appendChild(row);
   });
+
+  document.getElementById('debtGrandTotal').textContent = fmtBaht(grandTotal);
+  document.getElementById('debtGrandCount').textContent = list.length + ' คน';
   const cntEl = document.getElementById('tabDebtCount');
   if (cntEl) cntEl.textContent = list.length ? String(list.length) : '';
+
+  renderDebtHistory();
+}
+
+function renderDebtHistory() {
+  const hist = loadDebtHistory();
+  const sec = document.getElementById('historySection');
+  const listEl = document.getElementById('historyList');
+  if (!sec || !listEl) return;
+  if (!hist.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  document.getElementById('historyTitle').textContent = `ประวัติที่ชำระแล้ว (${hist.length})`;
+  document.getElementById('historyArrow').textContent = historyOpen ? '▴' : '▾';
+  listEl.style.display = historyOpen ? 'flex' : 'none';
+  listEl.innerHTML = '';
+  hist.forEach((h, idx) => {
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    row.innerHTML =
+      '<div style="min-width:0;flex:1">' +
+        '<div style="font-weight:700;font-size:14px;color:#334155">' + esc(h.name) + '</div>' +
+        '<div style="font-size:12px;color:#64748b">ชำระครบ ' + esc(fmtShortDate(h.paidDate)) + ' · ' + (h.items ? h.items.length : 0) + ' รายการ</div>' +
+      '</div>' +
+      '<div style="font-weight:700;font-size:14px;color:#16a34a;white-space:nowrap">' + fmtBaht(h.total) + '</div>' +
+      '<button type="button" onclick="deleteHistoryItem(' + idx + ')" aria-label="ลบประวัติ" style="border:none;background:transparent;color:#94a3b8;font-size:18px;cursor:pointer;padding:0 4px">×</button>';
+    listEl.appendChild(row);
+  });
+}
+
+function toggleHistory() {
+  historyOpen = !historyOpen;
+  renderDebtHistory();
+}
+
+function deleteHistoryItem(idx) {
+  const hist = loadDebtHistory();
+  hist.splice(idx, 1);
+  saveDebtHistory(hist);
+  renderDebtHistory();
 }
 
 function addDebtor() {
@@ -1002,46 +1604,31 @@ function addDebtor() {
     if (!name) return;
     const list = loadDebtors();
     const id = 'd' + Date.now();
-    list.push({ id, name, items: [], updatedAt: Date.now() });
+    list.push({ id, name, items: [], payments: [], updatedAt: Date.now() });
     saveDebtors(list);
     renderDebtors();
     openDebtor(id);
-  });
+  }, { placeholder: 'เช่น สมชาย ใจดี' });
 }
 
-function addItemWith(name, price) {
-  addItem();
-  const rows = document.querySelectorAll('#itemsList .item-row');
-  const inputs = rows[rows.length - 1].querySelectorAll('input');
-  inputs[0].value = name || '';
-  inputs[1].value = (price === undefined || price === null || price === 0) ? '' : price;
-}
-
-// ----- ตัวแก้รายการของหน้าลูกหนี้ (แยกจากแท็บ QR ไม่ปนกัน) -----
-let dItemCount = 0;
-
-function dAddItem(focusIt) {
+function dAddItem(focusIt, nameVal, priceVal, dateVal) {
   const list = document.getElementById('dItemsList');
   const id = ++dItemCount;
-  const row = document.createElement('div');
-  row.className = 'item-row';
-  row.id = 'ditem-' + id;
-  row.innerHTML =
-    '<input type="text" placeholder="ชื่อรายการ" oninput="dCalcTotal()">' +
-    '<input type="number" placeholder="0.00" min="0" step="0.01" inputmode="decimal" oninput="dCalcTotal()">' +
-    '<button class="del-btn" onclick="dRemoveItem(' + id + ')" aria-label="ลบรายการ">' +
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
-    '</button>';
-  list.appendChild(row);
-  if (focusIt) row.querySelector('input').focus();
-}
-
-function dAddItemWith(name, price) {
-  dAddItem(false);
-  const rows = document.querySelectorAll('#dItemsList .item-row');
-  const inputs = rows[rows.length - 1].querySelectorAll('input');
-  inputs[0].value = name || '';
-  inputs[1].value = (price === undefined || price === null || price === 0) ? '' : price;
+  const dt = dateVal || todayISO();
+  const wrap = document.createElement('div');
+  wrap.id = 'ditem-' + id;
+  wrap.dataset.date = dt;
+  wrap.innerHTML =
+    '<div class="item-row">' +
+      '<input type="text" placeholder="ชื่อรายการ" value="' + esc(nameVal || '') + '" oninput="dCalcTotal()">' +
+      '<input type="number" placeholder="0.00" min="0" step="0.01" inputmode="decimal" value="' + ((priceVal === undefined || priceVal === null || priceVal === '' || priceVal === 0) ? '' : esc(priceVal)) + '" oninput="dCalcTotal()">' +
+      '<button type="button" class="del-btn" onclick="dRemoveItem(' + id + ')" aria-label="ลบรายการ">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+      '</button>' +
+    '</div>' +
+    '<div class="item-date-tag">วันที่จด: ' + esc(fmtShortDate(dt)) + '</div>';
+  list.appendChild(wrap);
+  if (focusIt) wrap.querySelector('input').focus();
 }
 
 function dRemoveItem(id) {
@@ -1053,30 +1640,50 @@ function dRemoveItem(id) {
 
 function dGetItems() {
   const items = [];
-  document.querySelectorAll('#dItemsList .item-row').forEach(row => {
-    const inp = row.querySelectorAll('input');
+  document.querySelectorAll('#dItemsList > div').forEach(wrap => {
+    const inp = wrap.querySelectorAll('input');
     const name = inp[0].value.trim();
     const price = parseFloat(inp[1].value);
+    const date = wrap.dataset.date || todayISO();
     if (name || (!isNaN(price) && price > 0)) {
-      items.push({ name: name, price: isNaN(price) ? 0 : price });
+      items.push({ name: name, price: isNaN(price) ? 0 : price, date });
     }
   });
   return items;
 }
 
-function dCalcTotal() {
-  let total = 0;
-  document.querySelectorAll('#dItemsList .item-row input[type="number"]').forEach(inp => {
-    const v = parseFloat(inp.value);
-    if (!isNaN(v) && v > 0) total += v;
+function renderActiveDebtorPayments(d) {
+  const box = document.getElementById('dPaymentsBox');
+  const pays = (d && d.payments) ? d.payments : [];
+  if (!pays.length) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  let html = '<div style="font-weight:700;color:#15803d;margin-bottom:4px;font-size:12px">ประวัติรับชำระบางส่วน</div>';
+  pays.forEach((p, idx) => {
+    html += `<div class="debt-pay-row">
+      <span>ชำระเมื่อ ${esc(fmtShortDate(p.date))}</span>
+      <span style="display:flex;align-items:center;gap:6px;font-weight:700">-${fmtBaht(p.amount)}
+        <button type="button" class="debt-pay-del" onclick="removePartialPayment(${idx})" aria-label="ลบยอดชำระ">×</button>
+      </span>
+    </div>`;
   });
-  document.getElementById('dItemsTotal').textContent =
-    '฿' + total.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
-  persistActiveDebtor();
-  return total;
+  box.innerHTML = html;
 }
 
-// ----- เปิดหน้าของลูกหนี้คนหนึ่ง (จบในหน้าเดียว ไม่วาร์ปข้ามแท็บ) -----
+function dCalcTotal() {
+  let itemsSum = 0;
+  document.querySelectorAll('#dItemsList input[type="number"]').forEach(inp => {
+    const v = parseFloat(inp.value);
+    if (!isNaN(v) && v > 0) itemsSum += v;
+  });
+  persistActiveDebtor();
+  const d = loadDebtors().find(x => x.id === activeDebtorId);
+  const paid = d ? debtorPaidTotal(d) : 0;
+  const rem = Math.max(0, itemsSum - paid);
+  document.getElementById('dTotalLabel').textContent = paid > 0 ? 'คงเหลือที่ต้องเก็บ' : 'รวมที่ต้องเก็บ';
+  document.getElementById('dItemsTotal').textContent = fmtBaht(rem);
+  return rem;
+}
+
 function openDebtor(id) {
   const d = loadDebtors().find(x => x.id === id);
   if (!d) return;
@@ -1085,7 +1692,10 @@ function openDebtor(id) {
   document.getElementById('dItemsList').innerHTML = '';
   dItemCount = 0;
   const wasEmpty = !(d.items && d.items.length);
-  (wasEmpty ? [{ name:'', price:'' }] : d.items).forEach(it => dAddItemWith(it.name, it.price));
+  (wasEmpty ? [{ name:'', price:'', date: todayISO() }] : d.items).forEach(it =>
+    dAddItem(false, it.name, it.price, it.date)
+  );
+  renderActiveDebtorPayments(d);
   dCalcTotal();
   if (!wasEmpty) { const ae = document.activeElement; if (ae && ae.blur) ae.blur(); }
   document.getElementById('debtListView').style.display = 'none';
@@ -1126,35 +1736,113 @@ function persistActiveDebtor() {
   if (ind) { ind.style.opacity = '1'; clearTimeout(ind._t); ind._t = setTimeout(() => ind.style.opacity = '0', 1200); }
 }
 
-// ----- สร้าง QR เก็บเงินจากหน้าลูกหนี้ : ใช้เครื่องสร้าง QR/สลิปตัวเดิม แล้วเด้งสลิปทับหน้านี้ -----
+function recordPartialPayment() {
+  if (!activeDebtorId) return;
+  const list = loadDebtors();
+  const d = list.find(x => x.id === activeDebtorId);
+  if (!d) return;
+  const rem = debtorRemaining(d);
+  if (rem <= 0) { showToast('ยอดคงเหลือเป็น 0 แล้ว', '#16a34a'); return; }
+  promptInput('จำนวนเงินที่รับชำระบางส่วน (฿)', '', (val) => {
+    const amt = parseFloat(val);
+    if (isNaN(amt) || amt <= 0) { showToast('กรุณากรอกจำนวนเงินให้ถูกต้อง', '#ef4444'); return; }
+    d.payments = d.payments || [];
+    d.payments.push({ amount: amt, date: todayISO() });
+    d.updatedAt = Date.now();
+    saveDebtors(list);
+    renderActiveDebtorPayments(d);
+    dCalcTotal();
+    showToast('✓ บันทึกรับชำระ ' + fmtBaht(amt), '#16a34a');
+  }, { type: 'number', inputmode: 'decimal', step: '0.01', placeholder: 'เช่น 100' });
+}
+
+function removePartialPayment(idx) {
+  if (!activeDebtorId) return;
+  const list = loadDebtors();
+  const d = list.find(x => x.id === activeDebtorId);
+  if (!d || !d.payments) return;
+  d.payments.splice(idx, 1);
+  saveDebtors(list);
+  renderActiveDebtorPayments(d);
+  dCalcTotal();
+}
+
+function markDebtorPaid() {
+  if (!activeDebtorId) return;
+  const list = loadDebtors();
+  const d = list.find(x => x.id === activeDebtorId);
+  if (!d) return;
+  const total = debtorItemsTotal(d);
+  showConfirm(`ยืนยันว่า "${d.name}" ชำระครบแล้ว (${fmtBaht(total)})? ข้อมูลจะถูกย้ายไปเก็บในประวัติ`, () => {
+    const hist = loadDebtHistory();
+    hist.unshift({
+      id: d.id,
+      name: d.name,
+      items: d.items || [],
+      payments: d.payments || [],
+      total,
+      paidDate: todayISO(),
+      paidAt: Date.now()
+    });
+    saveDebtHistory(hist.slice(0, 100));
+    saveDebtors(loadDebtors().filter(x => x.id !== d.id));
+    backToDebtList();
+    showToast('✓ บันทึกชำระครบแล้ว', '#16a34a');
+  }, 'จ่ายครบแล้ว', '#16a34a');
+}
+
+function getActiveAccountForDebtor() {
+  const acctCheck = validateAccountString(document.getElementById('accountInput').value);
+  if (acctCheck.ok) {
+    return { account: acctCheck.account, name: document.getElementById('nameInput').value.trim() };
+  }
+  return null;
+}
+
+// สร้าง QR เก็บเงินจากหน้าลูกหนี้ — แยกอิสระ ไม่กระทบข้อมูลแท็บ QR
 async function generateForDebtor() {
-  const account = (document.getElementById('accountInput').value || '').replace(/[-\s]/g, '');
-  const validAcct = (account.length === 10 && /^0[6-9]\d{8}$/.test(account)) ||
-                    (account.length === 13 && /^\d{13}$/.test(account));
-  if (!validAcct) {
+  const acctObj = getActiveAccountForDebtor();
+  if (!acctObj) {
     showToast('ตั้งค่าเบอร์พร้อมเพย์ในแท็บ QR ก่อน', '#ef4444');
     switchTab('qr');
-    setTimeout(() => document.getElementById('accountInput').focus(), 400);
+    setTimeout(() => document.getElementById('accountInput').focus(), 350);
     return;
   }
+  const d = loadDebtors().find(x => x.id === activeDebtorId);
+  if (!d) return;
   const items = dGetItems();
   if (!items.length) { showToast('ยังไม่มีรายการให้เก็บเงิน', '#ef4444'); return; }
+  const rem = debtorRemaining(d);
+  if (rem <= 0) { showToast('ยอดคงเหลือเป็น 0 แล้ว', '#16a34a'); return; }
 
-  // ป้อนรายการลูกหนี้เข้าเครื่องของแท็บ QR (เบื้องหลัง) แล้วใช้ generate()+saveQR() เดิม
-  if (!itemsOpen) toggleItems();
-  const qrList = document.getElementById('itemsList');
-  qrList.innerHTML = '';
-  itemCount = 0;
-  items.forEach(it => addItemWith(it.name, it.price));
-  calcTotal();
-  generate();
-  await saveQR();                       // ประกอบสลิป + เด้งหน้าต่างบันทึก/แชร์ทับหน้าลูกหนี้
+  await openSlipModalForOptions({
+    account: acctObj.account,
+    name: acctObj.name,
+    amount: rem,
+    rawTotal: debtorItemsTotal(d),
+    splitCount: 1,
+    items,
+    payments: d.payments || [],
+    debtorName: d.name,
+    note: ''
+  });
+}
 
-  // คืนแท็บ QR ให้สะอาด ไม่ให้รายการลูกหนี้ค้างอยู่
-  qrList.innerHTML = '';
-  itemCount = 0;
-  if (itemsOpen) toggleItems();
-  document.getElementById('result').classList.remove('show');
+function copyDebtorBill() {
+  const acctObj = getActiveAccountForDebtor();
+  const d = loadDebtors().find(x => x.id === activeDebtorId);
+  if (!d) return;
+  copyTextToClipboard(buildBillText({
+    account: acctObj ? acctObj.account : '(ยังไม่ได้ตั้งค่าพร้อมเพย์)',
+    name: acctObj ? acctObj.name : '',
+    amount: debtorRemaining(d),
+    rawTotal: debtorItemsTotal(d),
+    splitCount: 1,
+    items: dGetItems(),
+    payments: d.payments || [],
+    debtorName: d.name,
+    note: ''
+  }));
 }
 
 function deleteDebtor(e, id) {
@@ -1169,72 +1857,85 @@ function deleteDebtor(e, id) {
   });
 }
 
-function exportDebtors() {
-  const data = loadDebtors();
-  if (!data.length) { showToast('ยังไม่มีข้อมูลให้สำรอง', '#ef4444'); return; }
-  const payload = { type:'promptpay-debtors', version:1, exportedAt:new Date().toISOString(), debtors:data };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+// ==================== สำรอง / กู้คืนข้อมูลทั้งแอป ====================
+function exportFullBackup() {
+  const contacts = loadContacts();
+  const debtors = loadDebtors();
+  const debtHistory = loadDebtHistory();
+  const lastAccount = loadJSON('pp_last_account', null);
+  if (!contacts.length && !debtors.length && !debtHistory.length) {
+    showToast('ยังไม่มีข้อมูลให้สำรอง', '#ef4444');
+    return;
+  }
+  const payload = {
+    type: 'promptpay-full-backup',
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    contacts,
+    debtors,
+    debtHistory,
+    lastAccount
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'สมุดหนี้-' + new Date().toISOString().slice(0,10) + '.json';
+  a.download = 'promptpay-backup-' + todayISO() + '.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
-  showToast('✓ สำรองข้อมูลแล้ว');
+  showToast('✓ สำรองข้อมูลทั้งแอปแล้ว');
 }
 
-function importDebtors(e) {
+function importFullBackup(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      const incoming = Array.isArray(parsed) ? parsed : parsed.debtors;
-      if (!Array.isArray(incoming)) throw 0;
-      const map = {};
-      loadDebtors().concat(incoming).forEach(d => { if (d && d.id && d.name) map[d.id] = d; });
-      saveDebtors(Object.values(map));
+      let restoredCount = 0;
+
+      // รองรับทั้งไฟล์สำรอง v2 (ทั้งแอป) และ v1 (เฉพาะสมุดหนี้)
+      const incomingDebtors = Array.isArray(parsed) ? parsed : parsed.debtors;
+      if (Array.isArray(incomingDebtors)) {
+        const map = {};
+        loadDebtors().concat(incomingDebtors).forEach(d => { if (d && d.id && d.name) map[d.id] = d; });
+        saveDebtors(Object.values(map));
+        restoredCount += incomingDebtors.length;
+      }
+      if (Array.isArray(parsed.contacts)) {
+        const cmap = {};
+        loadContacts().concat(parsed.contacts).forEach(c => { if (c && c.account) cmap[c.account] = c; });
+        saveContacts(Object.values(cmap));
+      }
+      if (Array.isArray(parsed.debtHistory)) {
+        const hmap = {};
+        loadDebtHistory().concat(parsed.debtHistory).forEach(h => { if (h && h.id) hmap[h.id + '_' + (h.paidAt || '')] = h; });
+        saveDebtHistory(Object.values(hmap));
+      }
+      if (parsed.lastAccount && parsed.lastAccount.account) {
+        saveJSON('pp_last_account', parsed.lastAccount);
+        restoreLastAccount();
+      }
+      renderContacts();
       renderDebtors();
-      showToast('✓ กู้คืนข้อมูลแล้ว (' + incoming.length + ' คน)');
-    } catch { showToast('ไฟล์สำรองไม่ถูกต้อง', '#ef4444'); }
+      showToast('✓ กู้คืนข้อมูลสำเร็จแล้ว' + (restoredCount ? ` (${restoredCount} ลูกหนี้)` : ''));
+    } catch {
+      showToast('ไฟล์สำรองไม่ถูกต้อง', '#ef4444');
+    }
     e.target.value = '';
   };
   reader.readAsText(file);
 }
 
-// กล่องกรอกชื่อ (แทน prompt() ที่หน้าตาไม่สวยบนมือถือ)
-function promptInput(title, defVal, onOk) {
-  const ov = document.createElement('div');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:10001;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Sarabun,Tahoma,sans-serif';
-  ov.innerHTML =
-    '<div style="background:#fff;border-radius:16px;padding:22px;max-width:340px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.25)">' +
-      '<div style="font-size:15px;font-weight:700;color:#1e293b;margin-bottom:12px">' + esc(title) + '</div>' +
-      '<input id="promptField" type="text" value="' + esc(defVal || '') + '" placeholder="เช่น สมชาย ใจดี" style="width:100%;height:48px;border:2px solid #e2e8f0;border-radius:12px;padding:0 14px;font-size:16px;font-family:Sarabun,Tahoma,sans-serif;outline:none">' +
-      '<div style="display:flex;gap:10px;margin-top:16px">' +
-        '<button id="promptCancel" style="flex:1;height:46px;border:2px solid #e2e8f0;background:#fff;border-radius:10px;font-family:inherit;font-size:15px;color:#64748b;cursor:pointer">ยกเลิก</button>' +
-        '<button id="promptOk" style="flex:1;height:46px;border:none;background:#1a2744;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer">ตกลง</button>' +
-      '</div>' +
-    '</div>';
-  document.body.appendChild(ov);
-  const field = ov.querySelector('#promptField');
-  setTimeout(() => field.focus(), 50);
-  const close = () => ov.remove();
-  const ok = () => { const v = field.value; close(); onOk(v); };
-  ov.querySelector('#promptCancel').onclick = close;
-  ov.querySelector('#promptOk').onclick = ok;
-  field.addEventListener('keydown', ev => { if (ev.key === 'Enter') ok(); });
-  ov.addEventListener('click', e => { if (e.target === ov) close(); });
-}
-
-// สลับแท็บ QR / สมุดหนี้
+// ==================== Tab Switching & Init ====================
 function switchTab(name, scrollTop) {
   const isQR = name === 'qr';
-  document.getElementById('tabQR').style.display   = isQR ? '' : 'none';
+  document.getElementById('tabQR').style.display = isQR ? '' : 'none';
   document.getElementById('tabDebt').style.display = isQR ? 'none' : '';
   document.getElementById('tabBtnQR').classList.toggle('active', isQR);
   document.getElementById('tabBtnDebt').classList.toggle('active', !isQR);
-  if (!isQR) {                            // เข้าแท็บสมุดหนี้ = กลับมาหน้ารายชื่อเสมอ
+  if (!isQR) {
     activeDebtorId = null;
     document.getElementById('debtDetail').style.display = 'none';
     document.getElementById('debtListView').style.display = '';
@@ -1243,474 +1944,29 @@ function switchTab(name, scrollTop) {
   if (scrollTop !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.addEventListener('DOMContentLoaded', renderDebtors);
-window.addEventListener('load', renderDebtors);
-
-// ---------- UI logic ----------
-let qrInstance = null;
-let itemsOpen = false;
-let itemCount = 0;
-
-// --- items toggle ---
-function toggleItems() {
-  itemsOpen = !itemsOpen;
-  const toggle = document.getElementById('itemsToggle');
-  const section = document.getElementById('itemsSection');
-  const amountField = document.getElementById('amountField');
-  const quickSection = document.getElementById('quickSection');
-
-  toggle.classList.toggle('on', itemsOpen);
-  section.classList.toggle('open', itemsOpen);
-
-  if (itemsOpen) {
-    // hide manual amount & quick buttons
-    amountField.style.display = 'none';
-    quickSection.style.display = 'none';
-    if (document.getElementById('itemsList').children.length === 0) addItem();
-  } else {
-    amountField.style.display = '';
-    quickSection.style.display = '';
-  }
-}
-
-function addItem() {
-  const list = document.getElementById('itemsList');
-  const id = ++itemCount;
-  const row = document.createElement('div');
-  row.className = 'item-row';
-  row.id = `item-${id}`;
-  row.innerHTML = `
-    <input type="text" placeholder="ชื่อรายการ" oninput="calcTotal()">
-    <input type="number" placeholder="0.00" min="0" step="0.01" oninput="calcTotal()">
-    <button class="del-btn" onclick="removeItem(${id})" aria-label="ลบรายการ">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>`;
-  list.appendChild(row);
-  row.querySelector('input').focus();
-}
-
-function removeItem(id) {
-  const el = document.getElementById(`item-${id}`);
-  if (el) el.remove();
-  calcTotal();
-  if (document.getElementById('itemsList').children.length === 0) addItem();
-}
-
-function calcTotal() {
-  let total = 0;
-  document.querySelectorAll('#itemsList .item-row input[type="number"]').forEach(inp => {
-    const v = parseFloat(inp.value);
-    if (!isNaN(v) && v > 0) total += v;
-  });
-  document.getElementById('itemsTotal').textContent =
-    '฿' + total.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
-  return total;
-}
-
-function getItems() {
-  const items = [];
-  document.querySelectorAll('#itemsList .item-row').forEach(row => {
-    const inputs = row.querySelectorAll('input');
-    const name = inputs[0].value.trim();
-    const price = parseFloat(inputs[1].value);
-    if (name || (!isNaN(price) && price > 0)) {
-      items.push({ name: name || '-', price: isNaN(price) ? 0 : price });
-    }
-  });
-  return items;
-}
-
-// --- amount quick buttons ---
-function setAmount(val) {
-  document.getElementById('amountInput').value = val;
-  document.querySelectorAll('.quick-btn').forEach(b => {
-    const bv = parseFloat(b.textContent.replace('฿','').replace(',',''));
-    b.classList.toggle('active', bv === val);
-  });
-}
-
-document.getElementById('amountInput').addEventListener('input', () => {
-  document.querySelectorAll('.quick-btn').forEach(b => b.classList.remove('active'));
-  const val = parseFloat(document.getElementById('amountInput').value);
-  document.querySelectorAll('.quick-btn').forEach(b => {
-    if (parseFloat(b.textContent.replace('฿','').replace(',','')) === val) b.classList.add('active');
-  });
-});
-
-function validate() {
-  const raw = document.getElementById('accountInput').value.replace(/[-\s]/g, '');
-  const input = document.getElementById('accountInput');
-  const err = document.getElementById('accountErr');
-
-  if (raw.length === 10 && /^0[6-9]\d{8}$/.test(raw)) {
-    input.classList.remove('error'); err.classList.remove('show');
-    return raw;
-  }
-  if (raw.length === 13 && /^\d{13}$/.test(raw)) {
-    input.classList.remove('error'); err.classList.remove('show');
-    return raw;
-  }
-  input.classList.add('error'); err.classList.add('show');
-  return null;
-}
-
-function generate() {
-  const account = validate();
-  if (!account) return;
-
-  let amount = null;
-
-  if (itemsOpen) {
-    const total = calcTotal();
-    amount = total > 0 ? total : null;
-  } else {
-    const amountStr = document.getElementById('amountInput').value;
-    amount = amountStr ? parseFloat(amountStr) : null;
-    if (amount !== null && (isNaN(amount) || amount < 0)) {
-      document.getElementById('amountInput').style.borderColor = 'var(--red)';
-      return;
-    }
-    document.getElementById('amountInput').style.borderColor = '';
-  }
-
-  const payload = buildPromptPayPayload(account, amount);
-
-  // render QR
-  const container = document.getElementById('qrcode');
-  container.innerHTML = '';
-
-  if (typeof QRCode === 'undefined') {
-    showToast('โหลดตัวสร้าง QR ไม่สำเร็จ กรุณาเช็คอินเทอร์เน็ตแล้วรีเฟรช', '#ef4444');
-    return;
-  }
-  try {
-    qrInstance = new QRCode(container, {
-      text: payload,
-      width: 220,
-      height: 220,
-      colorDark: '#1a2744',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.M
-    });
-  } catch (err) {
-    showToast('สร้าง QR ไม่สำเร็จ', '#ef4444');
-    return;
-  }
-
-  // amount label
-  const ad = document.getElementById('amountDisplay');
-  if (amount) {
-    ad.innerHTML = `฿${amount.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2})} <span>บาท</span>`;
-  } else {
-    ad.innerHTML = `<span style="font-size:15px">ไม่ระบุจำนวน — ผู้จ่ายกรอกเอง</span>`;
-  }
-
-  // items list in result
-  const resultItems = document.getElementById('resultItems');
-  if (itemsOpen) {
-    const items = getItems();
-    if (items.length > 0) {
-      let rows = items.map(it =>
-        `<tr><td>${esc(it.name)}</td><td>฿${it.price.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>`
-      ).join('');
-      if (amount) {
-        rows += `<tr class="total-row"><td>รวม</td><td>฿${amount.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>`;
-      }
-      resultItems.innerHTML = `<table class="result-items">${rows}</table>`;
-      resultItems.style.display = 'block';
-    } else {
-      resultItems.style.display = 'none';
-    }
-  } else {
-    resultItems.style.display = 'none';
-  }
-
-  // to label
-  const disp = account.length === 10
-    ? `มือถือ ${account.slice(0,3)}-${account.slice(3,6)}-${account.slice(6)}`
-    : `บัตร ปชช. ${account.slice(0,1)}-${account.slice(1,5)}-${account.slice(5,10)}-${account.slice(10,12)}-${account.slice(12)}`;
-  const name = document.getElementById('nameInput').value.trim();
-  const toEl = document.getElementById('toDisplay');
-  if (name) {
-    toEl.innerHTML = `<strong style="color:var(--text);font-size:16px">${name}</strong><br><span style="font-size:13px">${disp}</span>`;
-  } else {
-    toEl.textContent = `ไปยัง ${disp}`;
-  }
-
-  document.getElementById('result').classList.add('show');
-  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-async function saveQR() {
-  const qrCanvas = document.querySelector('#qrcode canvas');
-  if (!qrCanvas) return;
-
-  // ใช้ Sarabun (เว็บฟอนต์ที่โหลดในหน้าอยู่แล้ว) เพื่อความคมชัดและช่องไฟไทยที่ถูกต้อง
-  // ต้องรอให้ฟอนต์โหลดเสร็จก่อนวาด canvas มิฉะนั้นการวัดความกว้าง (measureText) จะเพี้ยน
-  const FONT = "'Sarabun', 'Helvetica Neue', Arial, sans-serif";
-  try {
-    await Promise.all([
-      document.fonts.load("700 26px Sarabun"),
-      document.fonts.load("400 14px Sarabun"),
-    ]);
-    await document.fonts.ready;
-  } catch (e) { /* มีฟอนต์สำรองรองรับอยู่แล้ว */ }
-
-  // ---- ดึงข้อมูลจากหน้าแอป ----
-  const name = document.getElementById('nameInput').value.trim();
-  const amountEl = document.getElementById('amountDisplay');
-  const amountText = amountEl ? amountEl.innerText.replace('บาท','').trim() : '';
-
-  const accountRaw = document.getElementById('accountInput').value.replace(/[-\s]/g,'');
-  const dispAcct = accountRaw.length === 10
-    ? 'มือถือ ' + accountRaw.slice(0,3) + '-' + accountRaw.slice(3,6) + '-' + accountRaw.slice(6)
-    : 'บัตร ปชช. ' + accountRaw.slice(0,1) + '-' + accountRaw.slice(1,5) + '-' + accountRaw.slice(5,10) + '-' + accountRaw.slice(10,12) + '-' + accountRaw.slice(12);
-
-  const resultItemsEl = document.getElementById('resultItems');
-  const hasItems = resultItemsEl && resultItemsEl.style.display !== 'none';
-  const rows = [];
-  if (hasItems) {
-    document.querySelectorAll('#itemsList .item-row').forEach(row => {
-      const inputs = row.querySelectorAll('input');
-      const n = inputs[0].value.trim();
-      const p = parseFloat(inputs[1].value);
-      if (n || (!isNaN(p) && p > 0)) rows.push({ name: n || '-', price: isNaN(p) ? 0 : p });
-    });
-  }
-  const fmt = v => '฿' + v.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
-
-  // ---- ตั้งค่าขนาดโครงสร้างแบบคงที่ (Fixed Width Template) ----
-  const scale = 2;
-  const W = 420; 
-  const pad = 32;
-  const QRW = 220;
-  const lineH = 26;
-  const hdrH = 55;
-  const qrPad = 16;
-
-  // ระบบตัดคำ
-  const mctx = document.createElement('canvas').getContext('2d');
-  const mw = (text, font) => { mctx.font = font + ' ' + FONT; return mctx.measureText(text).width; };
-  const fit = (text, font, maxPx) => {
-    if (mw(text, font) <= maxPx) return text;
-    let s = text;
-    while (s.length > 1 && mw(s + '…', font) > maxPx) s = s.slice(0, -1);
-    return s + '…';
-  };
-  // วาดข้อความกึ่งกลางโดยคำนวณ x เอง — ไม่พึ่ง ctx.textAlign ซึ่งใช้ไม่ได้บน iOS Safari บางเครื่อง
-  const drawCenter = (text, fontShort, cx, yy) => {
-    ctx.font = fontShort + ' ' + FONT;
-    ctx.fillText(text, cx - mw(text, fontShort) / 2, yy);
-  };
-
-  let H = hdrH + qrPad;
-  if (name) H += 32;
-  H += 22; 
-  H += qrPad + QRW + qrPad; 
-  if (amountText) H += 42; 
-  if (rows.length > 0) H += 14 + (rows.length * lineH) + 14 + lineH + 14; 
-  H += 32 + pad; 
-
-  const out = document.createElement('canvas');
-  out.width  = W * scale;
-  out.height = H * scale;
-  const ctx  = out.getContext('2d');
-  ctx.scale(scale, scale);
-
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, W, H);
-
-  // ใช้ left/start เป็นค่าเดียวตลอด (textAlign อื่นบั๊กบน iOS) แล้วจัดตำแหน่งเอง
-  ctx.textAlign = 'left';
-
-  // วาดแบนเนอร์
-  ctx.fillStyle = '#1a2744';
-  ctx.fillRect(0, 0, W, hdrH);
-  ctx.fillStyle = '#ffffff';
-  ctx.textBaseline = 'middle';
-  drawCenter('QR พร้อมเพย์', 'bold 17px', W / 2, hdrH / 2);
-
-  let y = hdrH + qrPad;
-  ctx.textBaseline = 'alphabetic';
-
-  if (name) {
-    ctx.fillStyle = '#1e293b';
-    drawCenter(fit(name, 'bold 18px', W - (pad * 2)), 'bold 18px', W / 2, y + 20);
-    y += 32;
-  }
-
-  ctx.fillStyle = '#64748b';
-  drawCenter(dispAcct, '14px', W / 2, y + 14);
-  y += 22;
-
-  // วาด QR
-  y += qrPad;
-  const qrX = (W - QRW) / 2;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(qrX - 4, y - 4, QRW + 8, QRW + 8); 
-  ctx.drawImage(qrCanvas, qrX, y);
-  y += QRW + qrPad;
-
-  // วาดจำนวนเงิน
-  if (amountText) {
-    ctx.fillStyle = '#1a2744';
-    drawCenter(amountText + ' บาท', 'bold 26px', W / 2, y + 28);
-    y += 42;
-  }
-
-  // วาดตาราง
-  if (rows.length > 0) {
-    y += 14;
-    ctx.strokeStyle = '#e2e8f0';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
-    y += lineH - 4;
-
-    const usableW = W - (pad * 2);
-    const ROWGAP = 30;
-
-    rows.forEach(item => {
-      ctx.font = '14px ' + FONT;
-      ctx.fillStyle = '#1e293b';
-      const priceStr = fmt(item.price);
-      const priceW   = mw(priceStr, '14px');
-
-      // ไม่ใช้ textAlign='right' (บั๊ก iOS Safari บางเครื่องไม่ทำงาน → ข้อความล้นขอบ)
-      // คำนวณตำแหน่ง x เองให้ขอบขวาของข้อความอยู่ที่ (W - pad) พอดี แล้ววาดแบบ left
-      ctx.textAlign = 'left';
-      ctx.fillText(priceStr, (W - pad) - priceW, y);
-      ctx.fillText(fit(item.name, '14px', usableW - priceW - ROWGAP), pad, y);
-      y += lineH;
-    });
-
-    y += 6;
-    ctx.strokeStyle = '#94a3b8';
-    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
-    y += lineH;
-
-    const total = rows.reduce((s, r) => s + r.price, 0);
-    const totalStr = fmt(total);
-    ctx.font = 'bold 15px ' + FONT;
-    ctx.fillStyle = '#1a2744';
-    ctx.textAlign = 'left';
-    ctx.fillText('รวม', pad, y);
-    ctx.fillText(totalStr, (W - pad) - mw(totalStr, 'bold 15px'), y);
-    y += 14;
-  }
-
-  y += 20;
-  ctx.fillStyle = '#cbd5e1';
-  drawCenter('PromptPay · Bank of Thailand Standard', '11px', W / 2, y);
-
-  // ---- แสดงผลในโมดอลภายในแอป (ป้องกันภาพตกขอบบน iOS แบบ 100%) ----
-  const fileName = 'promptpay-qr.png';
-  const dataUrl = out.toDataURL('image/png');
-  const blob = await new Promise(res => out.toBlob(res, 'image/png'));
-  showImageModal(dataUrl, blob, fileName);
-}
-
-// แสดงรูปที่สร้างเสร็จในโมดอลเต็มจอ
-// สำคัญ: บีบรูปด้วย "ความกว้าง" อย่างเดียว (max-width:100% เท่านั้น ห้ามใส่ max-height)
-// เพราะ iOS Safari มีบั๊ก flexbox+img: ถ้าใส่ทั้ง max-width และ max-height พร้อม width:auto
-// มันจะคำนวณความกว้างจาก max-height แล้วไม่ clamp กลับ ทำให้รูปล้นขวาและโดนตัด (ตกขอบ)
-// วิธีนี้ความกว้างรูปจะไม่มีทางเกิน container → ตกขอบไม่ได้ ส่วนรูปสูงก็เลื่อนดูได้
-function showImageModal(dataUrl, blob, fileName) {
-  const old = document.getElementById('imgModal');
-  if (old) old.remove();
-
-  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
-                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  const modal = document.createElement('div');
-  modal.id = 'imgModal';
-  modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,0.9);' +
-    'display:flex;flex-direction:column;font-family:Sarabun,Tahoma,sans-serif';
-
-  // ---- ส่วนเลื่อน (รูป + คำแนะนำ) ----
-  const scroll = document.createElement('div');
-  scroll.style.cssText = 'flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;' +
-    'display:flex;flex-direction:column;align-items:center;gap:16px;' +
-    'padding:calc(20px + env(safe-area-inset-top)) 16px 16px';
-
-  const hint = document.createElement('div');
-  hint.style.cssText = 'color:#fff;font-size:14px;line-height:1.55;text-align:center;opacity:0.92;max-width:360px;flex-shrink:0';
-  hint.innerHTML = isIOS
-    ? 'กดค้างที่รูป แล้วเลือก “บันทึกภาพ”<br>หรือกดปุ่มแชร์ด้านล่าง'
-    : 'กดปุ่มดาวน์โหลดด้านล่างเพื่อบันทึกรูป';
-
-  const img = document.createElement('img');
-  img.src = dataUrl;                       // data URL → กดค้างบันทึกได้เต็มความละเอียดบน iOS
-  img.alt = 'QR พร้อมเพย์';
-  // width:100% ของกล่อง แต่ไม่เกินขนาดจริง และไม่เกิน 380px เพื่อความสวยงาม — ไม่มี max-height
-  img.style.cssText = 'display:block;width:100%;max-width:380px;height:auto;flex-shrink:0;' +
-    'border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,0.45);background:#fff';
-
-  scroll.appendChild(hint);
-  scroll.appendChild(img);
-
-  // ---- แถบปุ่มตรึงด้านล่าง (เห็นเสมอ ไม่ต้องเลื่อนหา) ----
-  const bar = document.createElement('div');
-  bar.style.cssText = 'flex-shrink:0;display:flex;gap:12px;background:rgba(15,23,42,0.96);' +
-    'padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,0.1)';
-
-  const file = blob ? new File([blob], fileName, { type: 'image/png' }) : null;
-  const canShareFile = file && navigator.canShare && navigator.canShare({ files: [file] });
-
-  const primary = document.createElement('button');
-  primary.style.cssText = 'flex:2;height:50px;border:none;border-radius:12px;background:#fff;color:#1a2744;' +
-    'font-family:Sarabun,Tahoma,sans-serif;font-size:15px;font-weight:700;cursor:pointer';
-  if (canShareFile) {
-    primary.textContent = '↗  แชร์ / บันทึก';
-    primary.onclick = async () => {
-      try { await navigator.share({ files: [file], title: 'QR พร้อมเพย์' }); }
-      catch (e) { if (e && e.name === 'AbortError') return; }
-    };
-  } else {
-    primary.textContent = '⬇  ดาวน์โหลด';
-    primary.onclick = () => {
-      const a = document.createElement('a');
-      a.href = dataUrl; a.download = fileName;
-      document.body.appendChild(a); a.click(); a.remove();
-      showToast('✓ บันทึกรูป QR แล้ว');
-    };
-  }
-
-  const close = document.createElement('button');
-  close.textContent = 'ปิด';
-  close.style.cssText = 'flex:1;height:50px;border:2px solid rgba(255,255,255,0.35);border-radius:12px;' +
-    'background:transparent;color:#fff;font-family:Sarabun,Tahoma,sans-serif;font-size:15px;font-weight:600;cursor:pointer';
-  close.onclick = () => modal.remove();
-
-  bar.appendChild(primary);
-  bar.appendChild(close);
-  modal.appendChild(scroll);
-  modal.appendChild(bar);
-  // แตะพื้นที่ว่าง (นอกรูป) เพื่อปิด
-  scroll.addEventListener('click', e => { if (e.target === scroll) modal.remove(); });
-  document.body.appendChild(modal);
-}
-
-// enter to generate — only when typing in the account or amount field
 document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && (e.target.id === 'accountInput' || e.target.id === 'amountInput')) {
+  if (e.key === 'Enter' && (e.target.id === 'accountInput' || e.target.id === 'amountInput' || e.target.id === 'noteInput')) {
     generate();
   }
 });
 
-// ---- ปิดการซูม (pinch) บน iOS ให้รู้สึกเหมือนแอป ----
-// iOS Safari เพิกเฉย user-scalable=no จึงต้องดัก gesture เอง
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
   document.addEventListener(ev, e => e.preventDefault(), { passive: false })
 );
-// กัน pinch ด้วยนิ้วสองนิ้ว (สำรองสำหรับบางเครื่อง)
 document.addEventListener('touchmove', e => {
   if (e.touches.length > 1) e.preventDefault();
 }, { passive: false });
 
-// register service worker for PWA
+function initApp() {
+  restoreLastAccount();
+  renderContacts();
+  renderDebtors();
+}
+document.addEventListener('DOMContentLoaded', initApp);
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/QR-Code-Promptpay/sw.js', { scope: '/QR-Code-Promptpay/' })
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
       .then(r => console.log('SW registered:', r.scope))
       .catch(e => console.warn('SW failed:', e));
   });

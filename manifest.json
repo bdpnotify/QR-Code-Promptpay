@@ -1,9 +1,9 @@
 {
   "name": "QR พร้อมเพย์",
   "short_name": "พร้อมเพย์",
-  "description": "สร้าง QR Code พร้อมเพย์สำหรับรับเงิน",
-  "start_url": "/QR-Code-Promptpay/",
-  "scope": "/QR-Code-Promptpay/",
+  "description": "สร้าง QR Code พร้อมเพย์สำหรับรับเงิน พร้อมสมุดหนี้และหารบิล",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1a2744",
   "theme_color": "#1a2744",
@@ -11,13 +11,13 @@
   "lang": "th",
   "icons": [
     {
-      "src": "/QR-Code-Promptpay/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/QR-Code-Promptpay/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
