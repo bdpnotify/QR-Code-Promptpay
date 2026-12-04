@@ -464,6 +464,120 @@
   }
   .scan-qr-box canvas { display: block; max-width: 76vw; height: auto !important; }
 
+
+  /* ==================== Bill Splitter (Tab 2) ==================== */
+  .bill-photo-box {
+    background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 14px;
+    padding: 12px; margin-bottom: 14px; text-align: center;
+  }
+  .bill-photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bill-photo-btn {
+    height: 42px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff;
+    color: var(--navy); font-family: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .bill-photo-btn:active { background: var(--grey); }
+  .bill-photo-preview {
+    position: relative; display: inline-block; margin-top: 10px; max-width: 100%;
+  }
+  .bill-photo-preview img {
+    display: block; max-height: 160px; max-width: 100%; border-radius: 10px;
+    border: 1.5px solid #cbd5e1; cursor: pointer; object-fit: cover;
+  }
+  .bill-photo-del {
+    position: absolute; top: -8px; right: -8px; width: 28px; height: 28px;
+    border-radius: 50%; border: 2px solid #fff; background: var(--red); color: #fff;
+    font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+
+  .bill-sec-box {
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .bill-sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+  }
+  .bill-sec-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .bill-mini-link {
+    border: none; background: transparent; color: var(--blue); font-family: inherit;
+    font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 4px;
+  }
+
+  .member-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .mchip {
+    height: 36px; padding: 0 12px; border-radius: 18px;
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; transition: all .15s;
+  }
+  .mchip.selected {
+    border-color: var(--blue); background: var(--blue); color: #fff; font-weight: 700;
+  }
+  .mchip-sm {
+    height: 28px; padding: 0 10px; font-size: 12px; border-radius: 14px;
+  }
+
+  .seg-ctrl {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 14px;
+  }
+  .seg-btn {
+    height: 38px; border: none; border-radius: 9px; background: transparent;
+    color: var(--mid); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: all .15s;
+  }
+  .seg-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+  .bill-item-card {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px;
+    padding: 10px; margin-bottom: 10px;
+  }
+  .bill-item-card .item-row { margin-bottom: 8px; }
+  .bill-item-who { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .bill-summary-card {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 14px;
+  }
+  .bill-sum-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid #f1f5f9;
+  }
+  .bill-sum-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .bill-qr-mini {
+    height: 32px; padding: 0 10px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 700;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .bill-qr-mini:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* Debtor attached bill photos strip */
+  .debt-bills-box {
+    margin-top: 12px; padding: 10px 12px; background: #f8fafc;
+    border: 1.5px solid #e2e8f0; border-radius: 12px;
+  }
+  .debt-bills-strip {
+    display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .debt-bill-thumb {
+    position: relative; flex-shrink: 0; width: 78px;
+  }
+  .debt-bill-thumb img {
+    width: 78px; height: 78px; object-fit: cover; border-radius: 10px;
+    border: 1.5px solid #cbd5e1; cursor: pointer; display: block;
+  }
+  .debt-bill-thumb-del {
+    position: absolute; top: -6px; right: -6px; width: 22px; height: 22px;
+    border-radius: 50%; border: 2px solid #fff; background: var(--red); color: #fff;
+    font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .debt-bill-thumb-cap {
+    font-size: 11px; color: var(--mid); text-align: center; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
   /* Responsive padding สำหรับจอมือถือขนาดเล็ก */
   @media (max-width: 400px) {
     body { padding-left: 10px; padding-right: 10px; }
@@ -683,7 +797,93 @@
       </div>
     </div><!-- /tabQR -->
 
-    <!-- ==================== TAB 2: DEBT BOOK ==================== -->
+
+    <!-- ==================== TAB 2: BILL SPLITTER ==================== -->
+    <div id="tabBill" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px">
+        <div style="font-size:18px;font-weight:700;color:var(--navy)">🧾 เพิ่มบิล / หารบิล</div>
+        <button type="button" onclick="resetBillForm()" style="height:32px;padding:0 12px;border:1.5px solid #e2e8f0;background:#fff;border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;color:#64748b;cursor:pointer">ล้างบิล</button>
+      </div>
+
+      <!-- แนบ / ถ่ายรูปบิล -->
+      <div class="bill-photo-box">
+        <div class="bill-photo-btns">
+          <button type="button" class="bill-photo-btn" onclick="document.getElementById('billCameraInput').click()">📷 ถ่ายรูปบิล</button>
+          <button type="button" class="bill-photo-btn" onclick="document.getElementById('billGalleryInput').click()">🖼️ เลือกรูปบิล</button>
+        </div>
+        <input type="file" id="billCameraInput" accept="image/*" capture="environment" style="display:none" onchange="onBillPhotoSelected(event)">
+        <input type="file" id="billGalleryInput" accept="image/*" style="display:none" onchange="onBillPhotoSelected(event)">
+        <div id="billPhotoPreviewWrap" class="bill-photo-preview" style="display:none">
+          <img id="billPhotoImg" src="" alt="รูปบิล" onclick="openPhotoLightbox(this.src)">
+          <button type="button" class="bill-photo-del" onclick="clearBillPhoto()" aria-label="ลบรูปบิล">×</button>
+        </div>
+        <div id="billPhotoHint" class="hint" style="margin-top:6px">แนบรูปใบเสร็จไว้ดูเทียบและส่งไปเก็บคู่ในสมุดหนี้ (ไม่บังคับ)</div>
+      </div>
+
+      <!-- ชื่อบิล -->
+      <div class="field" style="margin-bottom:14px">
+        <label for="billTitleInput">ชื่อบิล <span style="font-weight:400;color:var(--mid);text-transform:none;letter-spacing:0">(ไม่บังคับ)</span></label>
+        <input type="text" id="billTitleInput" class="no-icon" placeholder="เช่น ค่าข้าวเที่ยง, สุกี้ตี๋น้อย" maxlength="60" oninput="renderBillSummary()">
+      </div>
+
+      <!-- เลือกคนร่วมบิล (ดึงรายชื่อจากสมุดหนี้) -->
+      <div class="bill-sec-box">
+        <div class="bill-sec-head">
+          <span class="bill-sec-title">เลือกคนร่วมบิล (จากสมุดหนี้)</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="bill-mini-link" onclick="billSelectAllMembers(true)">เลือกทุกคน</button>
+            <button type="button" class="bill-mini-link" style="color:var(--mid)" onclick="billSelectAllMembers(false)">ล้าง</button>
+          </div>
+        </div>
+        <div id="billMemberChips" class="member-chips"></div>
+        <div id="billNoMemberHint" class="hint" style="margin:0 0 8px;display:none">ยังไม่มีรายชื่อในสมุดหนี้ พิมพ์เพิ่มด้านล่างได้เลย</div>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="billNewPersonInput" class="no-icon" placeholder="เพิ่มชื่อคนใหม่..." maxlength="40" style="height:42px;font-size:14px;background:#fff" onkeydown="if(event.key==='Enter'){event.preventDefault();addBillNewPerson();}">
+          <button type="button" onclick="addBillNewPerson()" style="height:42px;padding:0 14px;border:none;border-radius:10px;background:var(--navy);color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">+ เพิ่ม</button>
+        </div>
+      </div>
+
+      <!-- โหมดหาร: หารเท่า / หารตามรายการ -->
+      <div class="seg-ctrl">
+        <button type="button" id="billModeEqualBtn" class="seg-btn active" onclick="setBillMode('equal')">หารเท่า</button>
+        <button type="button" id="billModeItemsBtn" class="seg-btn" onclick="setBillMode('items')">หารตามรายการ</button>
+      </div>
+
+      <!-- โหมดหารเท่า -->
+      <div id="billEqualSection" class="field">
+        <label for="billEqualTotalInput">ยอดรวมทั้งบิล</label>
+        <div class="amount-row">
+          <div class="input-wrap">
+            <input type="number" id="billEqualTotalInput" class="no-icon" inputmode="decimal" placeholder="0.00" min="0" step="0.01" oninput="renderBillSummary()">
+          </div>
+          <div class="currency-badge">THB ฿</div>
+        </div>
+      </div>
+
+      <!-- โหมดหารตามรายการ -->
+      <div id="billItemsSection" style="display:none;margin-bottom:14px">
+        <div id="billItemsList"></div>
+        <button type="button" class="add-item-btn" onclick="addBillItem(true)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          เพิ่มรายการในบิล
+        </button>
+      </div>
+
+      <!-- สรุปยอดรายคน -->
+      <div class="bill-summary-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:13px;font-weight:700;color:var(--navy)">สรุปยอดที่ต้องจ่ายรายคน</span>
+          <span id="billGrandTotal" style="font-size:16px;font-weight:700;color:var(--blue)">฿0.00</span>
+        </div>
+        <div id="billSummaryList"></div>
+      </div>
+
+      <button type="button" class="gen-btn" style="width:100%" onclick="sendBillToDebtBook()">
+        📒 ส่งยอดเข้าสมุดหนี้
+      </button>
+    </div><!-- /tabBill -->
+
+    <!-- ==================== TAB 3: DEBT BOOK ==================== -->
     <div id="tabDebt" style="display:none">
       <div id="debtListView">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px">
@@ -757,6 +957,19 @@
           เพิ่มรายการ
         </button>
 
+        <!-- รูปบิลที่แนบไว้กับลูกหนี้คนนี้ -->
+        <div id="dBillsBox" class="debt-bills-box" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:12px;font-weight:700;color:var(--navy)">รูปบิลแนบ</span>
+            <button type="button" class="bill-mini-link" onclick="document.getElementById('debtPhotoAddInput').click()">+ เพิ่มรูปบิล</button>
+          </div>
+          <div id="dBillsStrip" class="debt-bills-strip"></div>
+        </div>
+        <div id="dBillsEmptyBtnWrap" style="margin-top:8px;text-align:right">
+          <button type="button" class="bill-mini-link" onclick="document.getElementById('debtPhotoAddInput').click()">📷 แนบรูปบิลเพิ่มเติม</button>
+        </div>
+        <input type="file" id="debtPhotoAddInput" accept="image/*" style="display:none" onchange="onDebtorPhotoAdded(event)">
+
         <!-- ประวัติการชำระบางส่วนของลูกหนี้คนนี้ -->
         <div id="dPaymentsBox" class="debt-pay-box" style="display:none"></div>
 
@@ -791,6 +1004,9 @@
   <div class="inner">
     <button id="tabBtnQR" class="tabbtn active" type="button" onclick="switchTab('qr')">
       <span class="ic">▣</span>QR
+    </button>
+    <button id="tabBtnBill" class="tabbtn" type="button" onclick="switchTab('bill')">
+      <span class="ic">🧾</span>หารบิล
     </button>
     <button id="tabBtnDebt" class="tabbtn" type="button" onclick="switchTab('debt')">
       <span class="ic">📒</span><span>สมุดหนี้ <span id="tabDebtCount" class="tcount"></span></span>
@@ -2073,6 +2289,7 @@ function openHistoryDetail(idx) {
       name: removed.name,
       items: removed.items || [],
       payments: removed.payments || [],
+      bills: removed.bills || [],
       updatedAt: Date.now()
     });
     saveDebtors(debtors);
@@ -2210,6 +2427,7 @@ function openDebtor(id) {
     dAddItem(false, it.name, it.price)
   );
   renderActiveDebtorPayments(d);
+  renderActiveDebtorBills(d);
   dCalcTotal();
   if (!wasEmpty) { const ae = document.activeElement; if (ae && ae.blur) ae.blur(); }
   document.getElementById('debtListView').style.display = 'none';
@@ -2309,6 +2527,7 @@ function markDebtorPaid() {
       name: d.name,
       items: d.items || [],
       payments: d.payments || [],
+      bills: d.bills || [],
       total,
       paidAt: Date.now()
     });
@@ -2454,13 +2673,483 @@ function importFullBackup(e) {
 }
 
 // ==================== Tab Switching & Init ====================
+// ==================== Image Compress & Lightbox ====================
+function compressImageFile(file, maxDim, quality) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const limit = maxDim || 900;
+        if (w > limit || h > limit) {
+          if (w >= h) { h = Math.round(h * limit / w); w = limit; }
+          else { w = Math.round(w * limit / h); h = limit; }
+        }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', quality || 0.72));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function openPhotoLightbox(src) {
+  if (!src) return;
+  const old = document.getElementById('photoLightbox');
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.id = 'photoLightbox';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:10005;background:rgba(15,23,42,0.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px';
+  ov.innerHTML =
+    '<img src="' + src + '" alt="รูปบิล" style="max-width:94vw;max-height:78vh;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.5);background:#fff">' +
+    '<button type="button" style="margin-top:18px;height:44px;padding:0 28px;border:1.5px solid rgba(255,255,255,0.4);border-radius:12px;background:transparent;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">ปิด</button>';
+  ov.querySelector('button').onclick = () => ov.remove();
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+  document.body.appendChild(ov);
+}
+
+// ==================== Debtor Attached Bill Photos ====================
+function renderActiveDebtorBills(d) {
+  const box = document.getElementById('dBillsBox');
+  const emptyWrap = document.getElementById('dBillsEmptyBtnWrap');
+  const strip = document.getElementById('dBillsStrip');
+  const bills = (d && d.bills) ? d.bills : [];
+  if (!bills.length) {
+    box.style.display = 'none';
+    emptyWrap.style.display = 'block';
+    return;
+  }
+  box.style.display = 'block';
+  emptyWrap.style.display = 'none';
+  strip.innerHTML = '';
+  bills.forEach((b, idx) => {
+    const item = document.createElement('div');
+    item.className = 'debt-bill-thumb';
+    item.innerHTML =
+      '<img src="' + b.img + '" alt="รูปบิล" onclick="openPhotoLightbox(this.src)">' +
+      '<button type="button" class="debt-bill-thumb-del" onclick="removeDebtorBill(' + idx + ')" aria-label="ลบรูปบิล">×</button>' +
+      '<div class="debt-bill-thumb-cap">' + esc(b.title || ('บิล #' + (idx + 1))) + '</div>';
+    strip.appendChild(item);
+  });
+}
+
+async function onDebtorPhotoAdded(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file || !activeDebtorId) return;
+  try {
+    const dataUrl = await compressImageFile(file, 900, 0.72);
+    const list = loadDebtors();
+    const d = list.find(x => x.id === activeDebtorId);
+    if (!d) return;
+    d.bills = d.bills || [];
+    d.bills.push({ img: dataUrl, title: 'รูปบิล' });
+    d.updatedAt = Date.now();
+    saveDebtors(list);
+    renderActiveDebtorBills(d);
+    showToast('✓ แนบรูปบิลแล้ว', '#16a34a');
+  } catch {
+    showToast('อ่านรูปไม่สำเร็จ', '#ef4444');
+  }
+}
+
+function removeDebtorBill(idx) {
+  if (!activeDebtorId) return;
+  const targetId = activeDebtorId;
+  const list = loadDebtors();
+  const d = list.find(x => x.id === targetId);
+  if (!d || !d.bills || !d.bills[idx]) return;
+  const removed = d.bills.splice(idx, 1)[0];
+  saveDebtors(list);
+  renderActiveDebtorBills(d);
+  showToast('ลบรูปบิลแล้ว', '#1a2744', () => {
+    const fresh = loadDebtors();
+    const dd = fresh.find(x => x.id === targetId);
+    if (!dd) return;
+    dd.bills = dd.bills || [];
+    dd.bills.splice(idx, 0, removed);
+    saveDebtors(fresh);
+    if (activeDebtorId === targetId) renderActiveDebtorBills(dd);
+    showToast('คืนค่ารูปบิลแล้ว', '#16a34a');
+  });
+}
+
+// ==================== Bill Splitter (Tab 2 — ดึงคนจากสมุดหนี้) ====================
+let billPhotoDataUrl = '';
+let billMode = 'equal'; // 'equal' | 'items'
+let billExtraPeople = []; // คนใหม่ที่พิมพ์เพิ่มในหน้าบิล (ยังไม่อยู่ในสมุดหนี้)
+let billSelectedKeys = new Set(); // key = 'id:<debtorId>' หรือ 'new:<name>'
+let billItems = []; // [{ id, name, price, who: Set<key> }]
+let billItemSeq = 0;
+
+function getBillAllPeople() {
+  const debtors = loadDebtors();
+  const people = debtors.map(d => ({ key: 'id:' + d.id, id: d.id, name: d.name, isNew: false }));
+  const existingNames = new Set(debtors.map(d => (d.name || '').trim().toLowerCase()));
+  billExtraPeople.forEach(name => {
+    const clean = name.trim();
+    if (clean && !existingNames.has(clean.toLowerCase())) {
+      people.push({ key: 'new:' + clean, id: null, name: clean, isNew: true });
+    }
+  });
+  return people;
+}
+
+function getSelectedBillPeople() {
+  return getBillAllPeople().filter(p => billSelectedKeys.has(p.key));
+}
+
+function renderBillMembers() {
+  const wrap = document.getElementById('billMemberChips');
+  const hint = document.getElementById('billNoMemberHint');
+  if (!wrap) return;
+  const people = getBillAllPeople();
+
+  // ล้าง key ที่ไม่มีอยู่แล้ว (กรณีลูกหนี้ถูกลบไป)
+  const validKeys = new Set(people.map(p => p.key));
+  Array.from(billSelectedKeys).forEach(k => { if (!validKeys.has(k)) billSelectedKeys.delete(k); });
+
+  wrap.innerHTML = '';
+  hint.style.display = people.length ? 'none' : 'block';
+
+  people.forEach(p => {
+    const sel = billSelectedKeys.has(p.key);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mchip' + (sel ? ' selected' : '');
+    btn.innerHTML = (sel ? '✓ ' : '') + esc(p.name) + (p.isNew ? ' <span style="font-size:10px;opacity:0.8">(ใหม่)</span>' : '');
+    btn.onclick = () => toggleBillMember(p.key);
+    wrap.appendChild(btn);
+  });
+
+  if (billMode === 'items') renderBillItemsList();
+  renderBillSummary();
+}
+
+function toggleBillMember(key) {
+  if (billSelectedKeys.has(key)) {
+    billSelectedKeys.delete(key);
+    billItems.forEach(it => it.who.delete(key));
+  } else {
+    billSelectedKeys.add(key);
+    billItems.forEach(it => it.who.add(key));
+  }
+  renderBillMembers();
+}
+
+function billSelectAllMembers(selectAll) {
+  const people = getBillAllPeople();
+  billSelectedKeys.clear();
+  if (selectAll) {
+    people.forEach(p => billSelectedKeys.add(p.key));
+    billItems.forEach(it => {
+      it.who = new Set(people.map(p => p.key));
+    });
+  } else {
+    billItems.forEach(it => it.who.clear());
+  }
+  renderBillMembers();
+}
+
+function addBillNewPerson() {
+  const inp = document.getElementById('billNewPersonInput');
+  const name = (inp.value || '').trim();
+  if (!name) return;
+  const people = getBillAllPeople();
+  const existing = people.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+  if (existing) {
+    billSelectedKeys.add(existing.key);
+    billItems.forEach(it => it.who.add(existing.key));
+  } else {
+    billExtraPeople.push(name);
+    const k = 'new:' + name;
+    billSelectedKeys.add(k);
+    billItems.forEach(it => it.who.add(k));
+  }
+  inp.value = '';
+  renderBillMembers();
+  showToast('เพิ่ม "' + name + '" ร่วมบิลแล้ว');
+}
+
+async function onBillPhotoSelected(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    billPhotoDataUrl = await compressImageFile(file, 900, 0.72);
+    document.getElementById('billPhotoImg').src = billPhotoDataUrl;
+    document.getElementById('billPhotoPreviewWrap').style.display = 'inline-block';
+    document.getElementById('billPhotoHint').textContent = 'แตะที่รูปเพื่อขยายดูเต็มจอ';
+  } catch {
+    showToast('อ่านรูปไม่สำเร็จ', '#ef4444');
+  }
+}
+
+function clearBillPhoto() {
+  billPhotoDataUrl = '';
+  document.getElementById('billPhotoImg').src = '';
+  document.getElementById('billPhotoPreviewWrap').style.display = 'none';
+  document.getElementById('billPhotoHint').textContent = 'แนบรูปใบเสร็จไว้ดูเทียบและส่งไปเก็บคู่ในสมุดหนี้ (ไม่บังคับ)';
+}
+
+function setBillMode(mode) {
+  billMode = mode;
+  document.getElementById('billModeEqualBtn').classList.toggle('active', mode === 'equal');
+  document.getElementById('billModeItemsBtn').classList.toggle('active', mode === 'items');
+  document.getElementById('billEqualSection').style.display = mode === 'equal' ? '' : 'none';
+  document.getElementById('billItemsSection').style.display = mode === 'items' ? '' : 'none';
+  if (mode === 'items' && billItems.length === 0) addBillItem(false);
+  if (mode === 'items') renderBillItemsList();
+  renderBillSummary();
+}
+
+function addBillItem(focusIt) {
+  const selKeys = new Set(getSelectedBillPeople().map(p => p.key));
+  const id = ++billItemSeq;
+  billItems.push({ id, name: '', price: '', who: selKeys });
+  renderBillItemsList();
+  if (focusIt) {
+    const el = document.querySelector(`#bitem-${id} input[type="text"]`);
+    if (el) el.focus();
+  }
+  renderBillSummary();
+}
+
+function removeBillItem(id) {
+  billItems = billItems.filter(it => it.id !== id);
+  if (billItems.length === 0) addBillItem(false);
+  else renderBillItemsList();
+  renderBillSummary();
+}
+
+function updateBillItemField(id, field, val) {
+  const it = billItems.find(x => x.id === id);
+  if (!it) return;
+  it[field] = val;
+  renderBillSummary();
+}
+
+function toggleBillItemWho(itemId, personKey) {
+  const it = billItems.find(x => x.id === itemId);
+  if (!it) return;
+  if (it.who.has(personKey)) it.who.delete(personKey);
+  else it.who.add(personKey);
+  renderBillItemsList();
+  renderBillSummary();
+}
+
+function renderBillItemsList() {
+  const wrap = document.getElementById('billItemsList');
+  if (!wrap) return;
+  const selPeople = getSelectedBillPeople();
+  wrap.innerHTML = '';
+
+  billItems.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'bill-item-card';
+    card.id = 'bitem-' + it.id;
+
+    let whoHtml = '';
+    if (!selPeople.length) {
+      whoHtml = '<span style="font-size:12px;color:var(--mid)">เลือกคนร่วมบิลด้านบนก่อนเพื่อติ๊กรายการนี้</span>';
+    } else {
+      whoHtml = selPeople.map(p => {
+        const on = it.who.has(p.key);
+        return `<button type="button" class="mchip mchip-sm${on ? ' selected' : ''}" onclick="toggleBillItemWho(${it.id},'${esc(p.key)}')">${on ? '✓ ' : ''}${esc(p.name)}</button>`;
+      }).join('');
+    }
+
+    card.innerHTML =
+      '<div class="item-row">' +
+        '<input type="text" placeholder="ชื่อรายการ" value="' + esc(it.name) + '" oninput="updateBillItemField(' + it.id + ',\'name\',this.value)">' +
+        '<input type="number" placeholder="0.00" min="0" step="0.01" inputmode="decimal" value="' + esc(it.price) + '" oninput="updateBillItemField(' + it.id + ',\'price\',this.value)">' +
+        '<button type="button" class="del-btn" onclick="removeBillItem(' + it.id + ')" aria-label="ลบรายการ">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="bill-item-who">' + whoHtml + '</div>';
+    wrap.appendChild(card);
+  });
+}
+
+function computeBillBreakdown() {
+  const selPeople = getSelectedBillPeople();
+  const title = (document.getElementById('billTitleInput').value || '').trim();
+  const perPerson = {};
+  selPeople.forEach(p => { perPerson[p.key] = { person: p, total: 0, items: [] }; });
+
+  let grandTotal = 0;
+
+  if (billMode === 'equal') {
+    const rawTotal = parseFloat(document.getElementById('billEqualTotalInput').value);
+    if (!isNaN(rawTotal) && rawTotal > 0 && selPeople.length > 0) {
+      grandTotal = rawTotal;
+      const share = Math.round((rawTotal / selPeople.length) * 100) / 100;
+      const label = title ? `${title} (หาร ${selPeople.length} คน)` : `หารบิล (${selPeople.length} คน)`;
+      selPeople.forEach(p => {
+        perPerson[p.key].total = share;
+        perPerson[p.key].items.push({ name: label, price: share });
+      });
+    }
+  } else {
+    billItems.forEach(it => {
+      const price = parseFloat(it.price);
+      if (isNaN(price) || price <= 0) return;
+      const sharers = selPeople.filter(p => it.who.has(p.key));
+      if (!sharers.length) return;
+      grandTotal += price;
+      const share = Math.round((price / sharers.length) * 100) / 100;
+      const baseName = (it.name || 'รายการบิล').trim();
+      const label = (title ? `${title}: ` : '') + baseName + (sharers.length > 1 ? ` (÷${sharers.length})` : '');
+      sharers.forEach(p => {
+        perPerson[p.key].total = Math.round((perPerson[p.key].total + share) * 100) / 100;
+        perPerson[p.key].items.push({ name: label, price: share });
+      });
+    });
+  }
+
+  return { grandTotal, rows: selPeople.map(p => perPerson[p.key]) };
+}
+
+function renderBillSummary() {
+  const wrap = document.getElementById('billSummaryList');
+  const totalEl = document.getElementById('billGrandTotal');
+  if (!wrap || !totalEl) return;
+
+  const { grandTotal, rows } = computeBillBreakdown();
+  totalEl.textContent = fmtBaht(grandTotal);
+
+  if (!rows.length) {
+    wrap.innerHTML = '<div class="hint" style="text-align:center;padding:8px 0">เลือกคนร่วมบิลด้านบนเพื่อคำนวณยอด</div>';
+    return;
+  }
+
+  wrap.innerHTML = '';
+  rows.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'bill-sum-row';
+    div.innerHTML =
+      '<div style="min-width:0;flex:1">' +
+        '<div style="font-weight:700;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(r.person.name) + '</div>' +
+        '<div style="font-size:12px;color:var(--mid)">' + r.items.length + ' รายการ</div>' +
+      '</div>' +
+      '<div style="font-weight:700;font-size:15px;color:var(--navy);white-space:nowrap">' + fmtBaht(r.total) + '</div>' +
+      (r.total > 0 ? '<button type="button" class="bill-qr-mini" onclick="generateQRForBillPerson(\'' + esc(r.person.key) + '\')">QR</button>' : '');
+    wrap.appendChild(div);
+  });
+}
+
+async function generateQRForBillPerson(personKey) {
+  const acctObj = getActiveAccountForDebtor();
+  if (!acctObj) {
+    showToast('ตั้งค่าเบอร์พร้อมเพย์ในแท็บ QR ก่อน', '#ef4444');
+    switchTab('qr');
+    openAccountEditor();
+    return;
+  }
+  const { rows } = computeBillBreakdown();
+  const row = rows.find(r => r.person.key === personKey);
+  if (!row || row.total <= 0) return;
+  const title = (document.getElementById('billTitleInput').value || '').trim();
+  await openSlipModalForOptions({
+    account: acctObj.account,
+    name: acctObj.name,
+    amount: row.total,
+    rawTotal: row.total,
+    splitCount: 1,
+    items: row.items,
+    payments: [],
+    debtorName: row.person.name,
+    note: title
+  });
+}
+
+function sendBillToDebtBook() {
+  const { rows } = computeBillBreakdown();
+  const payable = rows.filter(r => r.total > 0 && r.items.length > 0);
+  if (!payable.length) {
+    showToast('กรุณาเลือกคนร่วมบิลและกรอกยอดเงินก่อน', '#ef4444');
+    return;
+  }
+
+  const title = (document.getElementById('billTitleInput').value || '').trim() || 'รูปบิล';
+  const debtors = loadDebtors();
+  let updatedPeople = 0;
+
+  payable.forEach(r => {
+    let target = null;
+    if (r.person.id) {
+      target = debtors.find(d => d.id === r.person.id);
+    }
+    if (!target) {
+      target = debtors.find(d => (d.name || '').trim().toLowerCase() === r.person.name.trim().toLowerCase());
+    }
+    if (!target) {
+      target = {
+        id: 'd' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: r.person.name,
+        items: [],
+        payments: [],
+        bills: [],
+        updatedAt: Date.now()
+      };
+      debtors.push(target);
+    }
+    target.items = target.items || [];
+    r.items.forEach(it => target.items.push({ name: it.name, price: it.price }));
+    if (billPhotoDataUrl) {
+      target.bills = target.bills || [];
+      target.bills.push({ img: billPhotoDataUrl, title });
+    }
+    target.updatedAt = Date.now();
+    updatedPeople++;
+  });
+
+  saveDebtors(debtors);
+  resetBillForm(true);
+  switchTab('debt');
+  showToast(`✓ ส่งยอดเข้าสมุดหนี้แล้ว (${updatedPeople} คน)`, '#16a34a');
+}
+
+function resetBillForm(silent) {
+  clearBillPhoto();
+  document.getElementById('billTitleInput').value = '';
+  document.getElementById('billEqualTotalInput').value = '';
+  billExtraPeople = [];
+  billSelectedKeys.clear();
+  billItems = [];
+  billItemSeq = 0;
+  setBillMode('equal');
+  renderBillMembers();
+  if (!silent) showToast('ล้างข้อมูลบิลแล้ว');
+}
+
 function switchTab(name, scrollTop) {
   const isQR = name === 'qr';
+  const isBill = name === 'bill';
+  const isDebt = name === 'debt';
+
   document.getElementById('tabQR').style.display = isQR ? '' : 'none';
-  document.getElementById('tabDebt').style.display = isQR ? 'none' : '';
+  document.getElementById('tabBill').style.display = isBill ? '' : 'none';
+  document.getElementById('tabDebt').style.display = isDebt ? '' : 'none';
+
   document.getElementById('tabBtnQR').classList.toggle('active', isQR);
-  document.getElementById('tabBtnDebt').classList.toggle('active', !isQR);
-  if (!isQR) {
+  document.getElementById('tabBtnBill').classList.toggle('active', isBill);
+  document.getElementById('tabBtnDebt').classList.toggle('active', isDebt);
+
+  if (isBill) {
+    renderBillMembers();
+  }
+  if (isDebt) {
     activeDebtorId = null;
     document.getElementById('debtDetail').style.display = 'none';
     document.getElementById('debtListView').style.display = '';
@@ -2476,6 +3165,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     const scan = document.getElementById('scanOverlay');
     if (scan) scan.remove();
+    const lb = document.getElementById('photoLightbox');
+    if (lb) lb.remove();
   }
 });
 
